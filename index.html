@@ -210,11 +210,12 @@ input[inputmode="numeric"]{font-family:var(--font-mono);font-variant-numeric:tab
 .rumus{background:var(--coral-soft);color:var(--ink);border:1px solid var(--warn-line);border-left:4px solid var(--coral);border-radius:14px;padding:14px 16px;display:grid;gap:10px;margin-bottom:14px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .rhead{display:flex;align-items:center;gap:8px;font:700 13px/1.3 var(--font-ui);color:var(--coral-deep);letter-spacing:.02em;text-transform:uppercase}
 .rhead svg{width:18px;height:18px;flex:none}
-.rrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:14px}
+.rrow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;justify-items:start;font-size:14px;line-height:1.55}
+.rrow p{text-wrap:pretty}
+.rrow+.rrow{padding-top:10px;border-top:1px dashed var(--warn-line)}
 .rtag{font:600 12px/1 var(--font-mono);padding:6px 8px;border-radius:6px;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .rnote{font-size:13px;font-weight:600;color:var(--coral-deep)}
 .guide .rumus{margin-bottom:0}
-@media (max-width:420px){ .rrow{grid-template-columns:minmax(0,1fr);gap:6px} .rtag{justify-self:start} }
 .ctx{display:grid;gap:10px;font-size:14px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface-2);margin:0}
 .ctx div{display:grid;gap:2px;min-width:0}
 .ctx dt{font:500 11px/1.5 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -536,6 +537,39 @@ code{font:500 12.5px var(--font-mono);background:var(--surface-2);border:1px sol
   .duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:start}
   .duo>.sect.gapt{margin-top:16px}
 }
+
+/* v45: halaman hasil lebih ringkas */
+.vtop{display:grid;gap:14px}
+.hitung{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);align-content:start}
+.hitung .hh{font:700 15px/1.3 var(--font-head);color:var(--accent)}
+.ctx div{align-content:start}
+.hitung .calcmsg{font-size:13.5px;margin:0}
+#j-tarif,#j-hitung,#j-syarat,#j-langkah,#j-dok,#j-aju{scroll-margin-top:12px}
+#j-tarif .hint{margin-top:-4px}
+.acc{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.acc+.acc{margin-top:8px}
+.acc>summary{list-style:none;display:grid;grid-template-columns:30px minmax(0,1fr) 18px;gap:12px;align-items:center;padding:12px 14px;cursor:pointer}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::after{content:'';width:9px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);justify-self:center;margin-top:-4px;transition:transform .15s}
+.acc[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.acc>summary:hover{background:var(--accent-soft)}
+.acc[open]>summary{border-bottom:1px solid var(--line);background:var(--accent-soft)}
+.acc .an{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--surface);font:700 14px/1 var(--font-head)}
+.acc .at{display:grid;gap:2px;min-width:0}
+.acc .at b{font:700 15px/1.3 var(--font-head);color:var(--ink)}
+.acc .at small{font-size:13px;color:var(--muted)}
+.accb{padding:12px 14px 14px;display:grid;gap:8px;font-size:14px}
+.accb .path{margin:0}
+.dokfoot{display:grid;gap:12px;align-items:start}
+@media (min-width:1000px){
+  .vtop{grid-template-columns:minmax(0,1.25fr) minmax(260px,1fr);align-items:stretch}
+  .vtop .pick{align-self:center}
+  .cklist.dok2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+  .dokfoot{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+  .ctx2{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+  .ctx2>div:nth-child(n+5){grid-column:1/-1}
+}
+@media print{ .acc{border:0} .acc>summary::after{display:none} .acc .accb{display:grid!important} }
 @media print{
   .qagrid,.duo,.suratgrid,.cara{display:block!important}
   .qside{position:static!important;max-height:none!important}
@@ -1526,30 +1560,34 @@ const IMG = {
       {n:'Salinan surat permohonan pencabutan gugatan atau upaya hukum lainnya', d:'Hanya jika pernah mengajukan. Pencabutannya diajukan lebih dulu, terpisah, ke tempat gugatan atau upaya hukum itu diajukan (misalnya Pengadilan Pajak), lalu salinan surat permohonan pencabutannya dilampirkan (Diktum KEEMPAT huruf b).'}];
   }
   function docsHTML(o,r){
-    return '<div class="sect gapt"><h3>Siapkan dokumen</h3><p class="hint">Satu set dokumen untuk setiap SKP atau STP. Jika mengajukan lewat Coretax (Cara 1), semua dokumen di-scan lalu diunggah. Jika mengajukan langsung ke KPP atau lewat pos (Cara 2), dokumen dilampirkan pada surat permohonan. Centang yang sudah siap.</p><ul class="cklist doc">'+
+    return '<div class="sect gapt"><h3>Siapkan dokumen</h3><p class="hint">Satu set untuk setiap SKP atau STP. Untuk Coretax, semua dokumen di-scan lalu diunggah. Untuk KPP atau pos, dokumen dilampirkan pada surat permohonan. Centang yang sudah siap.</p><ul class="cklist doc dok2">'+
       docItems(o,r).map(x=>'<li><label><input type="checkbox"><span><b>'+x.n+'</b>'+(x.d?'<small>'+x.d+'</small>':'')+'</span></label></li>').join('')+'</ul>'+
-      '<p class="hint">Formulir permohonannya sama dengan permohonan Pasal 36 ayat (1) huruf a UU KUP biasa. Dua surat pernyataan inilah yang membuatnya diproses sebagai permohonan KEP-239. Surat permohonan dan kedua surat pernyataan bisa langsung dibuat dalam format Word dari data kasus ini.</p><div class="row"><button class="btn" data-mkletter="1">Buat surat dengan data ini</button></div>'+
-      tplBox('Template surat permohonan dan surat pernyataan, aturan terkait, buku panduan PSA dari DJP, serta PDF langkah-langkah penginputan permohonan di Coretax.')+'</div>';
+      '<div class="dokfoot"><div><p class="hint">Formulirnya sama dengan permohonan Pasal 36 ayat (1) huruf a UU KUP biasa. Dua surat pernyataan inilah yang membuatnya diproses sebagai permohonan KEP-239. Ketiga surat bisa langsung dibuat dalam format Word dari data kasus ini.</p><div class="row"><button class="btn" data-mkletter="1">Buat surat dengan data ini</button></div></div>'+
+      tplBox('Template surat permohonan dan surat pernyataan, aturan terkait, buku panduan PSA dari DJP, serta PDF langkah-langkah penginputan permohonan di Coretax.')+'</div></div>';
   }
   function ajukanHTML(o,r){
     const pct = r.tier>=0 ? o.tiers[r.tier].pct : null;
-    let h = '<div class="sect gapt"><h3>Ajukan permohonan</h3><p>Paling lambat <b>1 Oktober 2028</b> ('+dueText(D(PERMOHONAN))+'). Pengurangan tidak diberikan otomatis.</p>'+
-      '<h4>Cara 1 · Lewat Coretax</h4>'+pathHTML();
+    let h = '<div class="sect gapt"><h3>Ajukan permohonan</h3><p>Paling lambat <b>1 Oktober 2028</b> ('+dueText(D(PERMOHONAN))+'). Pengurangan tidak diberikan otomatis. Pilih salah satu cara di bawah untuk melihat langkahnya.</p>'+
+      '<details class="acc"><summary><span class="an">1</span><span class="at"><b>Lewat Coretax</b><small>Jalur menu, isian formulir untuk kasus ini, dan alasan yang bisa disalin.</small></span></summary><div class="accb">'+
+      '<p class="hint">Jalur menu di Coretax:</p>'+pathHTML();
     if(pct!=null){
       const hapus = pct===100, al = alasanText(pct);
       const it = (n,k,v,x) => '<div><dt>'+n+' · '+k+'</dt><dd>'+v+(x?'<small>'+x+'</small>':'')+'</dd></div>';
-      h += '<p class="hint">Isian formulir untuk kasus ini, sesuai urutan di Coretax:</p><dl class="ctx">'+
+      h += '<p class="hint">Isian formulir untuk kasus ini, sesuai urutan di Coretax:</p><dl class="ctx ctx2">'+
         it(1,'Keadaan Kahar (Force Majeure)','<b>Tidak</b>','Pilih Tidak untuk permohonan berdasarkan KEP-239.')+
         it(2,'Transaksi','<b>Nomor SKP atau STP yang dimohonkan</b>','Tekan ikon kaca pembesar, lalu Refresh. Jika belum muncul, atur Tanggal Transaksi sesuai tanggal terbit surat.')+
         it(3,'Pengurangan/Penghapusan','<b>'+(hapus?'Penghapusan':'Pengurangan')+'</b>', hapus?'Karena tarifnya 100%.':'Karena tarifnya '+pct+'%. Penghapusan hanya untuk tarif 100%.')+
         it(4,'Permohonan Pertama/Kedua','<b>Pertama</b>','Pilih Kedua jika sanksi dalam surat ini sudah pernah dimohonkan. Permohonan kedua paling lama 3 bulan sejak surat keputusan atas permohonan pertama dikirim.')+
-        it(5,'Jumlah Sanksi Administratif Menurut Wajib Pajak','<b id="ctxJml">'+jmlText(pct)+'</b>', hapus?'Seluruh sanksi dimohonkan dihapus.':'Sanksi yang tetap ditanggung setelah pengurangan. Isi nominal sanksi Anda di kalkulator di bawah untuk melihat angkanya.')+
+        it(5,'Jumlah Sanksi Administratif Menurut Wajib Pajak','<b id="ctxJml">'+jmlText(pct)+'</b>', hapus?'Seluruh sanksi dimohonkan dihapus.':'Sanksi yang tetap ditanggung setelah pengurangan. Isi nominal sanksi di Hitung nominal (di atas) untuk melihat angkanya.')+
         it(6,'Alasan','<span class="ctxq">'+esc(al)+'</span><span class="row"><button class="btn ghost" data-copyval="'+esc(al)+'">Salin alasan</button></span>')+
         it(7,'Dokumen','<b>Unggah hasil scan dokumen</b>','Semua dokumen dari daftar "Siapkan dokumen" diunggah lewat menu Dokumen > Unggah. Setelah itu kembali ke Alur Kasus, tanda tangani dengan passphrase, lalu tekan Lanjut untuk mengirim.')+
         '</dl>';
     }
     h += '<p class="hint">Panduan langkah penginputan di Coretax (PDF) dan buku panduan PSA ada di folder <a href="'+TEMPLATE_URL+'" target="_blank" rel="noopener">bit.ly/psa428</a>.</p>'+
-      '<h4>Cara 2 · Langsung ke KPP</h4><p>Sampaikan surat permohonan beserta dokumen dari daftar "Siapkan dokumen" ke KPP tempat Wajib Pajak terdaftar, atau kirim lewat pos, perusahaan jasa ekspedisi, atau jasa kurir.'+(pct!=null?' Pilihan pengurangan atau penghapusan, jumlah sanksi menurut Wajib Pajak, dan alasan di atas dipakai juga di surat permohonan.':'')+'</p></div>';
+      '</div></details>'+
+      '<details class="acc"><summary><span class="an">2</span><span class="at"><b>Langsung ke KPP atau lewat pos</b><small>Serahkan surat permohonan dan lampirannya ke KPP tempat Wajib Pajak terdaftar.</small></span></summary><div class="accb">'+
+      '<p>Sampaikan surat permohonan beserta dokumen dari daftar "Siapkan dokumen" ke KPP tempat Wajib Pajak terdaftar, atau kirim lewat pos, perusahaan jasa ekspedisi, atau jasa kurir.'+(pct!=null?' Pilihan pengurangan atau penghapusan, jumlah sanksi menurut Wajib Pajak, dan alasan pada Cara 1 dipakai juga di surat permohonan.':'')+'</p>'+
+      '<div class="row"><button class="btn ghost" data-mkletter="1">Buat surat dengan data ini</button></div></div></details></div>';
     return h;
   }
 
@@ -1918,16 +1956,16 @@ const IMG = {
     const cek = '<div class="sect"><h3>Syarat umum</h3><p class="hint">Berlaku untuk semua tarif (Diktum KETIGA dan KEEMPAT KEP-239/PJ/2026, Pasal 23 PMK 118/2024 s.t.d.d. PMK 71/2026).</p><ul class="rules">'+SYARAT_UMUM.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
     const steps = '<div class="sect"><h3>Yang perlu dilakukan</h3><ol class="steps">'+stepsList(o,r).map(x=>'<li>'+x+'</li>').join('')+'</ol></div>';
     const jumps = '<nav class="jumps" aria-label="Lompat ke bagian"><span>Lompat ke:</span>'+
-      [['j-syarat','Syarat'],['j-langkah','Langkah'],['j-dok','Dokumen'],['j-aju','Ajukan'],['j-hitung','Hitung']].map(x=>'<button class="pill" data-jump="'+x[0]+'">'+x[1]+'</button>').join('')+'</nav>';
+      [['j-hitung','Hitung'],['j-tarif','Tarif'],['j-syarat','Syarat'],['j-langkah','Langkah'],['j-dok','Dokumen'],['j-aju','Ajukan']].map(x=>'<button class="pill" data-jump="'+x[0]+'">'+x[1]+'</button>').join('')+'</nav>';
+    const calcBox = '<div class="hitung" id="j-hitung"><p class="hh">Hitung nominal</p><div class="field"><label for="nom">Sisa sanksi per 8 Oktober 2026 (Rp)<em>contoh</em></label><input id="nom" inputmode="numeric" autocomplete="off" value="'+st.nom+'"><small class="fh">Jumlah sanksi di SKP atau STP. Jika sebagian sudah dibayar sebelum 8 Oktober 2026, isi sisanya saja.</small></div>'+
+      '<p class="calcmsg" id="calcmsg"></p></div>';
+    const tarifBox = '<div class="sect" id="j-tarif"><h3>'+(rel?'Tarif dan syaratnya, dengan tanggal pasti':'Semua tarif pada baris ini')+'</h3><p class="hint">Tarif yang sesuai jawaban Anda diberi bingkai. Nominal di setiap tarif mengikuti isian Hitung nominal.</p><div id="tiers"></div></div>';
+    const docAju = docsHTML(o,r).replace('<div class="sect gapt">','<div class="sect gapt" id="j-dok">')+ajukanHTML(o,r).replace('<div class="sect gapt">','<div class="sect gapt" id="j-aju">');
     const head = '<section class="verdict" tabindex="-1"><div class="vhead"><p class="eyebrow">Hasil · '+TAHAP[o.tahap]+' · '+s.p+'</p><h2>'+o.name+'</h2></div>'+
-      pick+jumps+keNote+nowTip+p14Note+belumNote+'<div class="duo">'+cek.replace('<div class="sect">','<div class="sect" id="j-syarat">')+steps.replace('<div class="sect">','<div class="sect" id="j-langkah">')+'</div>'+
-      '<div class="duo">'+docsHTML(o,r).replace('<div class="sect gapt">','<div class="sect gapt" id="j-dok">')+ajukanHTML(o,r).replace('<div class="sect gapt">','<div class="sect gapt" id="j-aju">')+'</div>'+'<details class="dasar"><summary>Dasar aturan, kondisi, dan contoh kasus</summary><div class="fold">'+factsHTML(o)+notesHTML(o, o.notes.filter(n=>!(p14Note && n===NOTE_P14)))+'</div></details>'+scopeHTML(o, st.a.sanksi)+
+      '<div class="vtop">'+pick+calcBox+'</div>'+jumps+nowTip+p14Note+belumNote+tarifBox+keNote+'<div class="duo">'+cek.replace('<div class="sect">','<div class="sect" id="j-syarat">')+steps.replace('<div class="sect">','<div class="sect" id="j-langkah">')+'</div>'+
+      docAju+'<details class="dasar"><summary>Dasar aturan, kondisi, dan contoh kasus</summary><div class="fold">'+factsHTML(o)+notesHTML(o, o.notes.filter(n=>!(p14Note && n===NOTE_P14)))+'</div></details>'+scopeHTML(o, st.a.sanksi)+
       '<div class="row"><button class="btn" data-copy="1">Salin ringkasan</button></div>'+lainHTML(opt2('data-edit="'+(rel?'tglT':'bayar')+'"','Ubah '+(rel?'tanggal':'periode')+' saja','Sanksi tetap sama, '+(rel?'ganti tanggal terbit atau tanggal bayar':'ganti periode pembayaran')+'.'))+'</section>';
-    const calcBox = '<section class="calc" id="j-hitung"><h3>Hitung nominal</h3>'+
-      '<div class="field"><label for="nom">Sisa sanksi per 8 Oktober 2026 (Rp)<em>contoh</em></label><input id="nom" inputmode="numeric" autocomplete="off" value="'+st.nom+'"><small class="fh">Isi jumlah sanksi yang tercantum di SKP atau STP. Jika sebagian sanksi sudah dibayar sebelum 8 Oktober 2026, isi sisanya saja yang belum dibayar.</small></div>'+
-      '<p class="calcmsg" id="calcmsg"></p></section>'+
-      '<div class="sect gapt"><h3>'+(rel?'Persyaratan menurut lampiran, dengan tanggal pasti':'Semua tingkatan pada baris ini')+'</h3><div id="tiers"></div></div>';
-    return head+calcBox;
+    return head;
   }
 
   function updateCalc(){
@@ -2057,16 +2095,17 @@ const IMG = {
 
     const s4 = `<section class="gsec" id="c-hasil"><h2>Membaca halaman hasil</h2>
       <p>Halaman hasil disusun dari yang paling penting. Di layar komputer, menu <b>Lompat ke</b> ada di sisi kanan. Di HP, menu itu ada di bawah kotak tarif.</p>
-      <div class="demo row" aria-hidden="true"><span class="tile t100 mini">100%<small>pengurangan</small></span><span class="tile t50 mini">50%<small>pengurangan</small></span><p class="hint">Makin gelap warnanya, makin besar pengurangannya. Tindakan dan batas waktunya disorot seperti ini: <mark class="hi">paling lambat 31 Des 2026</mark>.</p></div>
+      <div class="demo row" aria-hidden="true"><span class="tile t100 mini">100%<small>pengurangan</small></span><span class="tile t50 mini">50%<small>pengurangan</small></span><p class="hint">Makin pekat warna teal-nya, makin besar pengurangannya. Tindakan dan batas waktunya disorot seperti ini: <mark class="hi">paling lambat 31 Des 2026</mark>.</p></div>
       <div class="feats">`+
         feat('Kotak tarif','Persentase pengurangan, ringkasan jawaban, batas waktu, dan peringatan syarat bila ada.')+
+        feat('Hitung nominal','Tepat di samping kotak tarif. Isi sisa sanksi per 8 Oktober 2026 untuk melihat sanksi yang dihapus dan yang tetap dibayar.')+
         feat('Saran tarif lebih tinggi','Jika tarif yang lebih besar masih bisa dikejar, tampil batas waktunya dan tombol untuk melihatnya.')+
+        feat('Semua tarif','Semua tarif pada baris lampiran beserta syarat dan nominalnya. Tarif yang sesuai jawaban diberi bingkai.')+
+        feat('Permohonan pertama atau kedua','Peringatan: permohonan paling banyak dua kali, dan permohonan kedua paling lama 3 bulan sejak keputusan atas permohonan pertama dikirim.')+
         feat('Syarat umum','Syarat yang berlaku untuk semua tarif, misalnya surat pernyataan format F dan G.')+
         feat('Yang perlu dilakukan','Langkah berurutan beserta batas waktunya.')+
         feat('Siapkan dokumen','Daftar centang dokumen untuk kasus ini. Tombol <b>Buat surat dengan data ini</b> membawa data ke tab Buat surat.')+
-        feat('Permohonan pertama atau kedua','Peringatan kuning di bawah kotak tarif: permohonan paling banyak dua kali, dan permohonan kedua paling lama 3 bulan sejak keputusan atas permohonan pertama dikirim.')+
-        feat('Ajukan permohonan','Jalur menu dan isian formulir Coretax khusus kasus ini, termasuk kalimat alasan yang dapat disalin.')+
-        feat('Hitung nominal','Isi sisa sanksi per 8 Oktober 2026 untuk melihat sanksi yang dihapus dan yang tetap dibayar.')+
+        feat('Ajukan permohonan','Dua menu lipat: <b>Lewat Coretax</b> (jalur menu, isian formulir khusus kasus ini, dan alasan yang dapat disalin) serta <b>Langsung ke KPP atau lewat pos</b>. Klik untuk membuka.')+
         feat('Salin ringkasan','Menyalin hasil dalam bentuk teks, siap ditempel ke WhatsApp, email, atau catatan.')+
         feat('Punya sanksi lain?','Cek sanksi lain dalam surat yang sama, cek surat lain, atau ubah tanggal saja. Di HP tersedia juga tombol melayang <b>↻ Cek sanksi lain</b>.')+
       `</div></section>`;
@@ -2583,7 +2622,7 @@ const IMG = {
   function sideNav(r){
     if(r.q) return '<div class="sidenav"><p class="eyebrow">Butuh bantuan?</p><p>Letak tanggal terbit, pasal sanksi, dan jumlah sanksi ditunjukkan di tab '+bacaLink('Baca surat')+'. Penjelasan setiap langkah ada di tab '+tabLink('cara','Cara menggunakan')+'.</p></div>';
     const o = OUT[r.out];
-    const items = o ? [['j-syarat','Syarat umum'],['j-langkah','Yang perlu dilakukan'],['j-dok','Siapkan dokumen'],['j-aju','Ajukan permohonan'],['j-hitung','Hitung nominal']] : [];
+    const items = o ? [['j-hitung','Hitung nominal'],['j-tarif','Semua tarif'],['j-syarat','Syarat umum'],['j-langkah','Yang perlu dilakukan'],['j-dok','Siapkan dokumen'],['j-aju','Ajukan permohonan']] : [];
     return '<nav class="sidenav" aria-label="Lompat ke bagian hasil"><p class="eyebrow">Lompat ke</p>'+items.map(x=>'<button class="sj" data-jump="'+x[0]+'">'+x[1]+'</button>').join('')+
       '<button class="btn" data-jump="lain">&#8635; Cek sanksi lain</button></nav>';
   }
