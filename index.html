@@ -110,6 +110,20 @@ a{color:var(--accent);text-underline-offset:3px}
 .trow .v{font-weight:600;min-width:0;overflow-wrap:anywhere}
 .trow .v small{display:block;font:400 12px var(--font-mono);color:var(--muted);font-weight:400}
 .link{appearance:none;background:none;border:0;padding:2px 4px;color:var(--accent);font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.trhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.trhead b{font-size:14px}
+.trhead span{font-size:12.5px;color:var(--muted)}
+.link.ubah{text-decoration:none;border:1.5px solid var(--accent);border-radius:999px;padding:3px 12px;background:var(--surface)}
+.link.ubah:hover{background:var(--accent-soft)}
+.jumps{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.jumps .pill{padding:4px 11px;font-weight:600;color:var(--accent)}
+.lainbox{border:2px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:14px;display:grid;gap:10px;scroll-margin-top:12px}
+.lainbox h3{font-size:15.5px}
+.lainbox .opts{margin-top:0}
+.lainbox .opt{background:var(--surface)}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;appearance:none;background:var(--accent);color:var(--surface);border:0;border-radius:999px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.22);transition:opacity .2s,transform .2s}
+.fab.off{opacity:0;transform:translateY(12px);pointer-events:none}
+body.hasfab .foot{padding-bottom:64px}
 
 .qcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:10px}
 .qcard:focus,.verdict:focus{outline:none}
@@ -396,7 +410,7 @@ textarea{resize:vertical;line-height:1.5}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 @media print{
   body{background:#fff;color:#000}
-  .tabs,.row,.ex,.link,.legend,.legcap{display:none!important}
+  .tabs,.row,.ex,.link,.legend,.legcap,.fab,.lainbox,.jumps,.trhead span{display:none!important}
   .qcard,.verdict,.calc,.gcard,.gsec{border-color:#999}
 }
 </style></head><body>
@@ -427,7 +441,7 @@ textarea{resize:vertical;line-height:1.5}
 
   <main id="view" role="tabpanel" aria-live="polite"></main>
 
-  <footer class="foot">Alat bantu untuk memperkirakan tarif berdasarkan Lampiran KEP-239/PJ/2026 dan Pasal 23 dan 24 PMK 118/2024 s.t.d.d. PMK 71/2026. Hasilnya perkiraan, bukan keputusan. Keputusan ada pada Direktorat Jenderal Pajak. Untuk kasus di luar tabel, hubungi Kring Pajak 1500200 atau KPP tempat Wajib Pajak terdaftar.<p>Disusun oleh <b>Andreas Zebua</b>, Penyuluh Pajak KPP Pratama Bandung Bojonagara. Aplikasi ini disusun secara pribadi sebagai alat bantu edukasi, bukan aplikasi resmi Direktorat Jenderal Pajak.</p><p>Bila terdapat masukan atau perbaikan, dapat menghubungi email <a href="mailto:penyuluhan428@gmail.com">penyuluhan428@gmail.com</a> atau Instagram <a href="https://www.instagram.com/tax.in.talk/" target="_blank" rel="noopener">@tax.in.talk</a>.</p></footer>
+  <footer class="foot">Alat bantu untuk memperkirakan tarif berdasarkan Lampiran KEP-239/PJ/2026 dan Pasal 23 dan 24 PMK 118/2024 s.t.d.d. PMK 71/2026. Hasilnya perkiraan, bukan keputusan. Keputusan ada pada Direktorat Jenderal Pajak. Untuk kasus di luar tabel, hubungi Kring Pajak 1500200 atau KPP tempat Wajib Pajak terdaftar.<p>Disusun oleh <b>Andreas Zebua</b>, Asisten Penyuluh Pajak KPP Pratama Bandung Bojonagara. Aplikasi ini disusun secara pribadi sebagai alat bantu edukasi, bukan aplikasi resmi Direktorat Jenderal Pajak.</p><p>Bila terdapat masukan atau perbaikan, dapat menghubungi email <a href="mailto:taxyapper@gmail.com">taxyapper@gmail.com</a> atau Instagram <a href="https://www.instagram.com/tax.in.talk/" target="_blank" rel="noopener">@tax.in.talk</a>.</p></footer>
 </div>
 
 <script id="logic">
@@ -1433,9 +1447,9 @@ const IMG = {
       let extra = '';
       if(k==='waktu' && st.a.waktu==='sebelum' && st.a.spt7!=='kb') extra = '<small>Penagihan · Lampiran C · Diktum KESATU huruf e</small>';
       const auto = k==='sanksi' && ob && OBJEK[ob] && OBJEK[ob].auto;
-      return '<div class="trow"><span class="k">'+klabel(k)+'</span><span class="v">'+v+extra+'</span>'+(auto?'<span></span>':'<button class="link" data-edit="'+k+'">Ubah</button>')+'</div>';
+      return '<div class="trow"><span class="k">'+klabel(k)+'</span><span class="v">'+v+extra+'</span>'+(auto?'<span></span>':'<button class="link ubah" data-edit="'+k+'" aria-label="Ubah jawaban '+klabel(k)+'">Ubah</button>')+'</div>';
     }).join('');
-    return rows ? '<div class="trail">'+rows+'</div>' : '';
+    return rows ? '<div class="trail"><div class="trhead"><b>Jawaban Anda</b><span>Ketuk Ubah untuk mengganti salah satu jawaban.</span></div>'+rows+'</div>' : '';
   }
 
   function sanksiQuestion(){
@@ -1585,11 +1599,23 @@ const IMG = {
     if(ob==='pps' || (SANKSI[s] && SANKSI[s].g==='A')) return 'SKP';
     return 'STP';
   }
+  /* Kotak "Punya sanksi lain?": menjawab kebutuhan mengecek sanksi lain tanpa harus mencari tombol Ubah. */
+  const opt2 = (attr,t,d) => '<button class="opt" '+attr+'><span class="t">'+t+'</span><span class="d">'+d+'</span></button>';
+  function lainHTML(extra){
+    const ob = objekOf(st.a);
+    const sama = st.a.sanksi && !(ob && OBJEK[ob] && OBJEK[ob].auto);
+    const opt = (attr,t,d) => '<button class="opt" '+attr+'><span class="t">'+t+'</span><span class="d">'+d+'</span></button>';
+    return '<div class="lainbox" id="lain"><h3>Punya sanksi lain?</h3><div class="opts">'+
+      (sama ? opt('data-lain="1"','Cek sanksi lain dalam surat yang sama','Jawaban waktu terbit'+(st.a.objek?' dan jenis surat':'')+' tetap dipakai. Langsung pilih sanksinya.') : '')+
+      opt('data-restart="1"', st.a.waktu==='belum' ? 'Mulai dari awal' : 'Cek surat lain','Mulai dari pertanyaan pertama untuk SKP atau STP yang lain.')+
+      (extra||'')+'</div></div>';
+  }
+
   function resultHTML(r){
     if(r.out==='tt' && r.why==='p9lain'){
       return '<section class="verdict" tabindex="-1"><div class="vhead"><p class="eyebrow">Hasil</p><h2>Perlu konfirmasi</h2></div>'+
         '<div class="note info"><p>'+WHY.p9lain+'</p></div>'+
-        '<div class="row"><a class="btn" href="tel:1500200">Hubungi Kring Pajak 1500200</a><button class="btn ghost" data-edit="lapor">Ubah jawaban</button><button class="btn ghost" data-restart="1">Mulai ulang</button></div></section>';
+        '<div class="row"><a class="btn" href="tel:1500200">Hubungi Kring Pajak 1500200</a><button class="btn ghost" data-edit="lapor">Ubah jawaban</button></div>'+lainHTML()+'</section>';
     }
     if(r.out==='tt'){
       const fix = WHY_FIX[r.why] ? '<li>'+WHY_FIX[r.why]+'</li>' : '';
@@ -1599,7 +1625,7 @@ const IMG = {
         '<li>Periksa lagi jawaban di atas. Tombol "Ubah" membuka pertanyaan itu kembali.</li>'+
         '<li>Konfirmasi ke Kring Pajak 1500200 atau KPP tempat Wajib Pajak terdaftar.</li>'+
         '<li>Di luar kebijakan ini, permohonan pengurangan sanksi biasa berdasarkan Pasal 36 ayat (1) huruf a UU KUP mungkin masih dapat diajukan jika syarat Pasal 23 terpenuhi. Besarnya diputuskan DJP.</li></ul></div>'+
-        '<div class="row"><button class="btn ghost" data-restart="1">Mulai ulang</button></div></section>';
+        lainHTML()+'</section>';
     }
     const o = OUT[r.out];
     const s = SANKSI[st.a.sanksi];
@@ -1640,10 +1666,13 @@ const IMG = {
     const p14Note = st.a.sanksi==='p14' && o.notes.indexOf(NOTE_P14)>=0 ? '<div class="note info"><p>'+NOTE_P14+'</p></div>' : '';
     const cek = '<div class="sect"><h3>Syarat umum</h3><p class="hint">Berlaku untuk semua tarif (Diktum KETIGA dan KEEMPAT KEP-239/PJ/2026, Pasal 23 PMK 118/2024 s.t.d.d. PMK 71/2026).</p><ul class="rules">'+SYARAT_UMUM.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
     const steps = '<div class="sect"><h3>Yang perlu dilakukan</h3><ol class="steps">'+stepsList(o,r).map(x=>'<li>'+x+'</li>').join('')+'</ol></div>';
+    const jumps = '<nav class="jumps" aria-label="Lompat ke bagian"><span>Lompat ke:</span>'+
+      [['j-syarat','Syarat'],['j-langkah','Langkah'],['j-dok','Dokumen'],['j-aju','Ajukan'],['j-hitung','Hitung']].map(x=>'<button class="pill" data-jump="'+x[0]+'">'+x[1]+'</button>').join('')+'</nav>';
     const head = '<section class="verdict" tabindex="-1"><div class="vhead"><p class="eyebrow">Hasil · '+TAHAP[o.tahap]+' · '+s.p+'</p><h2>'+o.name+'</h2></div>'+
-      pick+nowTip+p14Note+belumNote+cek+steps+docsHTML(o,r)+ajukanHTML(o,r)+'<details class="dasar"><summary>Dasar aturan, kondisi, dan contoh kasus</summary><div class="fold">'+factsHTML(o)+notesHTML(o, o.notes.filter(n=>!(p14Note && n===NOTE_P14)))+'</div></details>'+scopeHTML(o, st.a.sanksi)+
-      '<div class="row"><button class="btn" data-copy="1">Salin ringkasan</button><button class="btn ghost" data-edit="'+(rel?'tglT':'bayar')+'">Ubah '+(rel?'tanggal':'periode')+'</button><button class="btn ghost" data-restart="1">Mulai ulang</button></div></section>';
-    const calcBox = '<section class="calc"><h3>Hitung nominal</h3>'+
+      pick+jumps+nowTip+p14Note+belumNote+cek.replace('<div class="sect">','<div class="sect" id="j-syarat">')+steps.replace('<div class="sect">','<div class="sect" id="j-langkah">')+
+      docsHTML(o,r).replace('<div class="sect gapt">','<div class="sect gapt" id="j-dok">')+ajukanHTML(o,r).replace('<div class="sect gapt">','<div class="sect gapt" id="j-aju">')+'<details class="dasar"><summary>Dasar aturan, kondisi, dan contoh kasus</summary><div class="fold">'+factsHTML(o)+notesHTML(o, o.notes.filter(n=>!(p14Note && n===NOTE_P14)))+'</div></details>'+scopeHTML(o, st.a.sanksi)+
+      '<div class="row"><button class="btn" data-copy="1">Salin ringkasan</button></div>'+lainHTML(opt2('data-edit="'+(rel?'tglT':'bayar')+'"','Ubah '+(rel?'tanggal':'periode')+' saja','Sanksi tetap sama, '+(rel?'ganti tanggal terbit atau tanggal bayar':'ganti periode pembayaran')+'.'))+'</section>';
+    const calcBox = '<section class="calc" id="j-hitung"><h3>Hitung nominal</h3>'+
       '<div class="field"><label for="nom">Sisa sanksi per 8 Oktober 2026 (Rp)<em>contoh</em></label><input id="nom" inputmode="numeric" autocomplete="off" value="'+st.nom+'"><small class="fh">Isi jumlah sanksi yang tercantum di SKP atau STP. Jika sebagian sanksi sudah dibayar sebelum 8 Oktober 2026, isi sisanya saja yang belum dibayar.</small></div>'+
       '<p class="calcmsg" id="calcmsg"></p></section>'+
       '<div class="sect gapt"><h3>'+(rel?'Persyaratan menurut lampiran, dengan tanggal pasti':'Semua tingkatan pada baris ini')+'</h3><div id="tiers"></div></div>';
@@ -2062,17 +2091,29 @@ const IMG = {
   function render(focus){
     ['qa','baca','surat','ajukan','guide'].forEach(k=>document.getElementById('tab-'+k).setAttribute('aria-selected', st.tab===k));
     document.querySelector('.wrap').classList.toggle('lebar', st.tab==='baca');
+    if(st.tab!=='qa') document.body.classList.remove('hasfab');
     if(st.tab==='baca'){ view.innerHTML = bacaHTML(); return; }
     if(st.tab==='surat'){ view.innerHTML = suratHTML(); updatePreview(); return; }
     if(st.tab==='ajukan'){ view.innerHTML = ajuTabHTML(); return; }
     if(st.tab==='guide'){ view.innerHTML = guideHTML(); return; }
     const r = resolve(st.a);
-    view.innerHTML = trailHTML() + (r.q ? questionHTML(r) : resultHTML(r));
-    if(!r.q) updateCalc();
+    view.innerHTML = trailHTML() + (r.q ? questionHTML(r) : resultHTML(r) + '<button class="fab" data-jump="lain" aria-label="Cek sanksi lain">&#8635; Cek sanksi lain</button>');
+    document.body.classList.toggle('hasfab', !r.q);
+    if(!r.q){ updateCalc(); watchFab(); }
     if(focus){
       const el = view.querySelector('.qcard,.verdict');
       if(el){ el.focus({preventScroll:true}); el.scrollIntoView({block:'nearest'}); }
     }
+  }
+
+  /* Tombol melayang disembunyikan saat kotak "Punya sanksi lain?" sudah terlihat. */
+  let fabObs = null;
+  function watchFab(){
+    if(fabObs){ fabObs.disconnect(); fabObs = null; }
+    const fab = view.querySelector('.fab'), box = document.getElementById('lain');
+    if(!fab || !box || !('IntersectionObserver' in window)) return;
+    fabObs = new IntersectionObserver(es=>{ es.forEach(e=>fab.classList.toggle('off', e.isIntersecting)); });
+    fabObs.observe(box);
   }
 
   function clearFrom(k){ ORDER.slice(ORDER.indexOf(k)).forEach(x=>{ delete st.a[x]; }); st.err=''; }
@@ -2099,6 +2140,7 @@ const IMG = {
       clearFrom(k); render(true); return;
     }
     if(t.dataset.setb){ st.a.tglB = t.dataset.setb; st.keepB = t.dataset.setb; render(true); return; }
+    if(t.dataset.lain){ st.keepT = st.a.tglT||''; st.keepB = st.a.tglB||''; clearFrom('sanksi'); render(true); const tr = view.querySelector('.trail'); if(tr) tr.scrollIntoView({block:'start'}); return; }
     if(t.dataset.restart){ st.a={}; st.err=''; st.keepT=''; st.keepB=''; render(false); window.scrollTo({top:0}); return; }
     if(t.dataset.copy){ copyText(t, summaryText()); return; }
     if(t.dataset.copyval){ copyText(t, t.dataset.copyval); return; }
