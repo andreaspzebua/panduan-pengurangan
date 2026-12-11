@@ -477,6 +477,15 @@ code{font:500 12.5px var(--font-mono);background:var(--surface-2);border:1px sol
   .kava{width:170px;height:170px}
 }
 @media (max-width:599px){ .kava{justify-self:center} }
+/* Formulir pesan (Tally) */
+.kform{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.kform .gsec{align-content:start}
+.ktitle{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.kbadge{font:600 11px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;background:var(--coral-soft);color:var(--coral-deep);border:1px solid var(--coral);border-radius:999px;padding:5px 9px}
+.tallybox{color-scheme:light;background:#FFFFFF;border:1.5px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);padding:8px 14px 4px;min-height:200px}
+.tallybox iframe{display:block;width:100%;min-height:180px;border:0}
+.kalt{font-size:13px;color:var(--muted)}
+@media (min-width:1000px){ .kform{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)} .kform .ktips{position:sticky;top:14px} }
 /* Tab di layar sedang: pil yang membungkus supaya semua tab terlihat */
 @media (min-width:521px) and (max-width:999px){
   .tabs{flex-wrap:wrap;gap:6px;overflow:visible;border-bottom:0}
@@ -695,7 +704,7 @@ mark.hi{background:var(--coral-soft);box-shadow:inset 0 -2px 0 var(--coral)}
   <header class="top">
     <div class="tophead">
     <p class="eyebrow">KEP-239/PJ/2026 · PMK 118/2024 s.t.d.d. PMK 71/2026</p>
-    <h1>Pemandu Pengurangan Sanksi <span class="ver" title="Versi aplikasi">Versi 2.0</span></h1>
+    <h1>Pemandu Pengurangan Sanksi <span class="ver" title="Versi aplikasi">Versi 2.1</span></h1>
     <p class="byline">by <a href="https://taxyapper.my.id" target="_blank" rel="noopener">taxyapper</a></p>
     <p class="lede">Jawab beberapa pertanyaan singkat: kapan surat terbit, suratnya apa, sanksinya apa, lalu kapan pajak atau sanksinya dibayar. Hasilnya tarif pengurangan menurut lampiran KEP-239/PJ/2026, langkah yang perlu dilakukan, dan batas waktunya.</p>
     </div>
@@ -2149,6 +2158,7 @@ const IMG = {
   }
 
   /* Hubungi saya */
+  const TALLY_SRC = 'https://tally.so/embed/q5ba1O?aplikasi=psa&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1', TALLY_LINK = 'https://tally.so/r/q5ba1O?aplikasi=psa';
   const WEB_URL = 'https://taxyapper.my.id', IG_URL = 'https://www.instagram.com/tax.in.talk/', LT_URL = 'https://linktr.ee/taxyapper', MAIL = 'taxyapper@gmail.com';
   const ICO_IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>';
   const ICO_LT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 22V10"/><path d="M5 6.5l7 4 7-4"/><path d="M12 10V2.5"/><path d="M5.5 14l6.5-4 6.5 4"/></svg>';
@@ -2159,14 +2169,26 @@ const IMG = {
     return '<div class="guide"><section class="gsec kontak"><h2>Hubungi saya</h2><div class="kcard">'+
       '<img class="kava" src="'+IMG.profil+'" alt="Foto profil taxyapper" width="320" height="320">'+
       '<div class="kbody"><p class="kname"><b>taxyapper</b><span class="khandle">@tax.in.talk</span></p>'+
-      '<p>Punya pertanyaan, masukan, atau menemukan hal yang perlu diperbaiki di pemandu ini? Sapa saya lewat Instagram, kunjungi website taxyapper, atau buka semua tautan saya di Linktree.</p>'+
+      '<p>Punya pertanyaan, masukan, atau menemukan hal yang perlu diperbaiki di pemandu ini? Kirim pesan lewat formulir di bawah, sapa saya lewat Instagram, kunjungi website taxyapper, atau buka semua tautan saya di Linktree.</p>'+
       '<div class="klinks">'+lk(WEB_URL,ICO_WEB,'Website','taxyapper.my.id')+lk(IG_URL,ICO_IG,'Instagram','@tax.in.talk')+lk(LT_URL,ICO_LT,'Linktree','linktr.ee/taxyapper')+lk('mailto:'+MAIL,ICO_MAIL,'Email',MAIL)+'</div>'+
       '<p class="hint">Untuk penjelasan resmi, hubungi <a href="tel:1500200"><b>Kring Pajak 1500200</b></a> atau KPP tempat Wajib Pajak terdaftar.</p></div></div></section>'+
-      '<section class="gsec"><h2>Agar masukan mudah ditindaklanjuti</h2><ul class="rules">'+
+      '<div class="kform"><section class="gsec" id="kirim-pesan" aria-labelledby="kp-h"><div class="ktitle"><h2 id="kp-h">Kirim pesan</h2><span class="kbadge">Masukan &middot; Apresiasi</span></div>'+
+        '<p>Tulis masukan, laporan tampilan yang keliru, atau sekadar ucapan terima kasih. Pesan langsung sampai ke saya.</p>'+
+        '<div class="tallybox"><iframe data-tally-src="'+TALLY_SRC+'" loading="lazy" width="100%" height="276" frameborder="0" marginheight="0" marginwidth="0" title="Formulir pesan untuk taxyapper"></iframe></div>'+
+        '<p class="kalt">Formulir tidak muncul? <a href="'+TALLY_LINK+'" target="_blank" rel="noopener">Buka formulir di tab baru</a>.</p></section>'+
+      '<section class="gsec ktips"><h2>Agar masukan mudah ditindaklanjuti</h2><ul class="rules">'+
         '<li>Sebutkan tab yang dibuka dan jawaban yang dipilih, atau tempelkan teks dari tombol Salin ringkasan.</li>'+
         '<li>Sertakan tangkapan layar bila ada tampilan yang keliru.</li>'+
         '<li>Hapus atau samarkan data pribadi, misalnya nama, NPWP, dan nomor surat, sebelum mengirim.</li>'+
-      '</ul><div class="row"><button class="btn ghost" data-tab="cara">Lihat cara menggunakan</button></div></section></div>';
+      '</ul><div class="row"><button class="btn ghost" data-tab="cara">Lihat cara menggunakan</button></div></section></div></div>';
+  }
+  /* Kode embed standar Tally: muat embed.js sekali, lalu Tally.loadEmbeds() setiap kali tab ini digambar ulang */
+  function loadTally(){
+    const d = document, w = 'https://tally.so/widgets/embed.js';
+    const v = function(){ if(typeof Tally !== 'undefined') Tally.loadEmbeds(); else d.querySelectorAll('iframe[data-tally-src]:not([src])').forEach(function(e){ e.src = e.dataset.tallySrc; }); };
+    if(typeof Tally !== 'undefined') v();
+    else if(d.querySelector('script[src="'+w+'"]') == null){ const s = d.createElement('script'); s.src = w; s.onload = v; s.onerror = v; d.body.appendChild(s); }
+    else v();
   }
 
   /* Navigasi tab */
@@ -2634,7 +2656,7 @@ const IMG = {
     if(st.tab==='surat'){ view.innerHTML = suratHTML(); updatePreview(); pvSet(st.pvi, false); return; }
     if(st.tab==='ajukan'){ view.innerHTML = ajuTabHTML(); return; }
     if(st.tab==='cara'){ view.innerHTML = caraHTML(); return; }
-    if(st.tab==='kontak'){ view.innerHTML = kontakHTML(); return; }
+    if(st.tab==='kontak'){ view.innerHTML = kontakHTML(); loadTally(); return; }
     const r = resolve(st.a);
     st.side = '';
     const main = r.q ? questionHTML(r) : resultHTML(r);
