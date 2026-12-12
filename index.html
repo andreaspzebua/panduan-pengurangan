@@ -450,6 +450,57 @@ textarea{resize:vertical;line-height:1.5}
 .demo.row .hint{flex:1 1 240px}
 .tile.mini{font-size:1.5rem;padding:10px 12px;min-width:86px}
 .tile.mini small{font-size:9px;margin-top:5px}
+.ringkas{list-style:none;counter-reset:r;padding:0;margin:0;display:grid;gap:10px}
+.ringkas>li{counter-increment:r;display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:12px;align-items:baseline;font-size:14.5px}
+.ringkas>li::before{content:counter(r);grid-row:span 2;width:26px;height:26px;border-radius:999px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:700 12.5px/1 var(--font-mono);align-self:start}
+.ringkas>li b{font-weight:700}
+.ringkas>li span{grid-column:2;color:var(--muted);font-size:13.5px}
+.ctip{font-size:13.5px;color:var(--muted);border-left:3px solid var(--coral);padding:2px 0 2px 10px}
+.ctip b{color:var(--ink)}
+@media (max-width:600px){ #c-mulai .flow{grid-template-columns:1fr 1fr;gap:8px} #c-mulai .fstep{padding:10px;gap:6px} #c-mulai .fstep p{font-size:13px} #c-mulai .fstep .btn{padding:6px 10px;font-size:13px} }
+
+/* Beberapa sanksi dalam satu surat */
+.docb{color:var(--accent);font-weight:900}
+.gh b{font-weight:800;color:var(--accent)}
+.mtog{appearance:none;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;text-align:left;width:100%;padding:10px 12px;border:1.5px dashed var(--coral);border-radius:10px;background:var(--coral-soft);color:var(--ink);font-size:14px;cursor:pointer;margin-top:4px}
+.mtog .mbox{width:20px;height:20px;border-radius:5px;border:2px solid var(--coral-deep);background:var(--surface);margin-top:1px;display:grid;place-items:center}
+.mtog[aria-pressed="true"]{border-style:solid;border-color:var(--coral-deep)}
+.mtog[aria-pressed="true"] .mbox{background:var(--coral-deep)}
+.mtog[aria-pressed="true"] .mbox::after{content:'';width:5px;height:10px;border:solid var(--surface);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-top:-2px}
+.opt.chk{padding-right:48px}
+.opt.chk::after{content:'';width:20px;height:20px;border:2px solid var(--accent);border-radius:5px;background:var(--surface);font-size:0}
+.opt.chk[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt.chk[aria-pressed="true"]::after{background:var(--accent);box-shadow:inset 0 0 0 3px var(--surface)}
+.mgo{position:sticky;bottom:10px;display:grid;gap:4px;justify-items:start;margin-top:12px;padding:10px 12px;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;box-shadow:0 6px 18px rgba(14,94,90,.12)}
+.mgo .btn[disabled]{opacity:.5;cursor:not-allowed}
+.sudah{font:600 11px/1 var(--font-mono);color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 7px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.multibar{background:var(--surface);border:2px solid var(--accent);border-radius:14px;padding:14px 16px;display:grid;gap:10px;margin-bottom:14px}
+.mbhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px}
+.mbstep{font:700 13px var(--font-mono);color:var(--coral-deep)}
+.mlist{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.mlist li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;align-items:start;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13.5px;background:var(--surface-2);min-width:0}
+.mlist li small{display:block;font:500 11.5px/1.4 var(--font-mono);color:var(--muted)}
+.mlist .mi{width:16px;height:16px;border-radius:50%;border:2px solid var(--line-strong);margin-top:2px}
+.mlist .ok .mi{background:var(--accent);border-color:var(--accent)}
+.mlist .now{border-color:var(--coral);background:var(--coral-soft)}
+.mlist .now .mi{border-color:var(--coral-deep);box-shadow:inset 0 0 0 3px var(--surface);background:var(--coral-deep)}
+.mtable{overflow-x:auto}
+.mtable table{width:100%;border-collapse:collapse;font-size:14px}
+.mtable th{font:600 11px/1.4 var(--font-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line-strong)}
+.mtable td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.mtable td small{display:block;font:500 11.5px var(--font-mono);color:var(--muted)}
+.mtable .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mtable tfoot td{font-weight:700;border-bottom:0;border-top:2px solid var(--line-strong)}
+@media (max-width:600px){
+  .mtable thead{display:none}
+  .mtable tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .mtable td{padding:0;border:0}
+  .mtable td:first-child{grid-column:1/-1;font-weight:600}
+  .mtable .num{text-align:left;white-space:normal}
+  .mtable td[data-l]::before{content:attr(data-l);display:block;font:500 10.5px/1.4 var(--font-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .mtable tfoot tr{border-top:2px solid var(--line-strong);border-bottom:0}
+  .mtable tfoot td{border:0}
+}
 .cfaq{border-top:1px dashed var(--line);padding:10px 0}
 .cfaq:first-child{border-top:0;padding-top:0}
 .cfaq summary{cursor:pointer;font-weight:600;font-size:14.5px}
@@ -686,6 +737,25 @@ details.more .lamp li{background:transparent}
 .privasi{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;border:1px solid var(--r75);background:color-mix(in srgb,var(--r25) 35%,var(--surface));border-radius:10px;padding:10px 12px;font-size:14px}
 .privasi svg{width:20px;height:20px;color:var(--r90);margin-top:1px}
 @media print{ .ver{display:none} }
+/* Catatan versi */
+.tophead{position:relative}
+button.ver{appearance:none;cursor:pointer}
+button.ver span{font-size:11px;margin-left:2px}
+button.ver:hover{filter:brightness(.97);box-shadow:0 0 0 2px var(--coral-soft)}
+.vlog{position:absolute;z-index:30;left:0;top:0;width:min(380px,100%);max-height:min(420px,70vh);overflow:auto;background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;box-shadow:0 14px 36px rgba(14,40,38,.18);padding:12px 14px}
+.vlhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.vlhead p{font:700 15px/1.3 var(--font-head);color:var(--accent)}
+.vlx{appearance:none;border:0;background:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:2px 6px;border-radius:6px}
+.vlx:hover{background:var(--accent-soft)}
+.vll{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.vll>li{border-top:1px dashed var(--line);padding-top:8px}
+.vll>li:first-child{border-top:0;padding-top:0}
+.vlh{display:flex;justify-content:space-between;gap:8px;font-size:13.5px}
+.vlh b{color:var(--coral-deep)}
+.vlh span{font:500 11.5px/1.6 var(--font-mono);color:var(--muted)}
+.vll ul{padding-left:1.1em;margin-top:3px;display:grid;gap:2px;font-size:13px;color:var(--ink)}
+@media print{ .vlog{display:none!important} }
+
 /* Brand taxyapper */
 body{-webkit-font-smoothing:antialiased}
 .fab{background:var(--coral);color:var(--on-coral)}
@@ -721,7 +791,8 @@ mark.hi{background:var(--coral-soft);box-shadow:inset 0 -2px 0 var(--coral)}
   <header class="top">
     <div class="tophead">
     <p class="eyebrow">KEP-239/PJ/2026 · PMK 118/2024 s.t.d.d. PMK 71/2026</p>
-    <h1>Pemandu Pengurangan Sanksi <span class="ver" title="Versi aplikasi">Versi 2.3</span></h1>
+    <h1>Pemandu Pengurangan Sanksi <button class="ver" data-vlog="1" aria-expanded="false" aria-controls="vlog" title="Lihat catatan versi">Versi 2.4 <span aria-hidden="true">ⓘ</span></button></h1>
+    <div class="vlog" id="vlog" role="dialog" aria-label="Catatan versi" hidden><div class="vlhead"><p>Catatan versi</p><button class="vlx" data-vlogx="1" aria-label="Tutup">&times;</button></div><ol class="vll"><li><p class="vlh"><b>Versi 2.4</b><span>12 Des 2026</span></p><ul><li>Pilih beberapa sanksi dalam satu STP, lalu buat suratnya sekaligus.</li><li>Panduan Cara menggunakan lebih ringkas.</li></ul></li><li><p class="vlh"><b>Versi 2.3</b><span>11 Des 2026</span></p><ul><li>Nomor surat permohonan pindah ke bagian 3.</li><li>Peringatan NPWP dan tanggal surat.</li></ul></li><li><p class="vlh"><b>Versi 2.2</b><span>11 Des 2026</span></p><ul><li>Buat surat: satu SKP/STP bisa berisi beberapa sanksi.</li><li>Tanggal ditulis dd/mm/yyyy.</li></ul></li><li><p class="vlh"><b>Versi 2.1</b><span>11 Des 2026</span></p><ul><li>Formulir Kirim pesan di tab Hubungi saya.</li></ul></li><li><p class="vlh"><b>Versi 2.0</b><span>9 Des 2026</span></p><ul><li>Tampilan baru bernuansa taxyapper.</li><li>Daftar surat: unduh banyak surat sekaligus.</li><li>Pratinjau 3 halaman surat.</li><li>Tab Cara menggunakan dan Hubungi saya.</li></ul></li></ol></div>
     <p class="byline">by <a href="https://taxyapper.my.id" target="_blank" rel="noopener">taxyapper</a></p>
     <p class="lede">Jawab beberapa pertanyaan singkat: kapan surat terbit, suratnya apa, sanksinya apa, lalu kapan pajak atau sanksinya dibayar. Hasilnya tarif pengurangan menurut lampiran KEP-239/PJ/2026, langkah yang perlu dilakukan, dan batas waktunya.</p>
     </div>
@@ -1546,7 +1617,7 @@ const IMG = {
 <script id="app">
 (function(){
   const view = document.getElementById('view');
-  const st = {pvi:0, batch:[], bi:-1, bmsg:'', tab:'qa', a:{}, nom:'10.000.000', err:'', keepT:'', keepB:'', f:null, fx:true, doc:'permohonan', dlmsg:'', fromRes:'', ajN:'', ajT:100};
+  const st = {multi:false, msel:[], queue:[], rekap:[], pvi:0, batch:[], bi:-1, bmsg:'', tab:'qa', a:{}, nom:'10.000.000', err:'', keepT:'', keepB:'', f:null, fx:true, doc:'permohonan', dlmsg:'', fromRes:'', ajN:'', ajT:100};
   const ORDER = ['waktu','objek','sanksi','spt7','kb7','lapor','keberatan','lunas','bayar','tglT','tglB'];
   const KLABEL = {waktu:'Terbit',objek:'Surat',sanksi:'Sanksi',spt7:'SPT',kb7:'Status SPT',lapor:'SPT disampaikan',keberatan:'Keberatan',lunas:'Pelunasan',bayar:'Periode',tglT:'Tanggal terbit',tglB:'Tanggal bayar'};
   const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
@@ -1782,16 +1853,86 @@ const IMG = {
 
   function sanksiQuestion(){
     const a = st.a, ob = objekOf(a), list = sanksiList(a);
+    const done = st.rekap.map(x=>x.key);
     const btn = k => k==='lain'
       ? '<button class="opt none" data-pick="sanksi" data-v="lain"><span class="t">Sanksi saya tidak ada di daftar</span><span class="d">Misalnya sanksi Pasal 14 ayat (3), atau denda terkait keberatan dan banding.</span></button>'
-      : '<button class="opt" data-pick="sanksi" data-v="'+k+'"><span class="pasal">'+SANKSI[k].p+'</span><span class="t">'+SANKSI[k].t+'</span><span class="d">'+SANKSI[k].h+'</span></button>';
+      : st.multi
+      ? '<button class="opt chk" data-msel="'+k+'" aria-pressed="'+st.msel.includes(k)+'"><span class="pasal">'+SANKSI[k].p+'</span><span class="t">'+SANKSI[k].t+'</span><span class="d">'+SANKSI[k].h+'</span></button>'
+      : '<button class="opt" data-pick="sanksi" data-v="'+k+'"><span class="pasal">'+SANKSI[k].p+'</span><span class="t">'+SANKSI[k].t+(done.includes(k)?' <span class="sudah">✓ sudah dicek</span>':'')+'</span><span class="d">'+SANKSI[k].h+'</span></button>';
     let body;
     if(ob==='tagih_lama'){
-      body = ['A','B','C'].map(g=>'<p class="gh">'+GROUPS[g].t+'</p>'+list.filter(k=>SANKSI[k]&&SANKSI[k].g===g).map(btn).join('')).join('') + '<p class="gh">Lainnya</p>'+btn('lain');
-    } else body = list.map(btn).join('');
+      body = ['A','B','C'].map(g=>'<p class="gh">'+GROUPS[g].t.replace(/\b(SKP|STP)\b/g,'<b>$1</b>')+'</p>'+list.filter(k=>SANKSI[k]&&SANKSI[k].g===g).map(btn).join('')).join('') + (st.multi ? '' : '<p class="gh">Lainnya</p>'+btn('lain'));
+    } else body = list.filter(k=>!(st.multi && k==='lain')).map(btn).join('');
     const noDoc = ob==='spt'||ob==='baru';
-    return '<section class="qcard" tabindex="-1"><h2>Sanksi apa yang '+(noDoc?'timbul atau akan timbul?':'tercantum di surat?')+'</h2><p class="hint">'+
-      (noDoc ? 'Pilih sanksi yang timbul dari SPT tersebut.' : 'Cocokkan pasal yang disorot dengan pasal yang tertulis di SKP atau STP ('+bacaLink('lihat letaknya')+').')+' Daftar menyesuaikan jawaban sebelumnya.</p><p class="picklab">Pilih salah satu</p><div class="opts">'+body+'</div></section>';
+    const nReal = list.filter(k=>k!=='lain').length;
+    const mtog = (!noDoc && nReal>1) ? '<button class="mtog" data-multi="1" aria-pressed="'+st.multi+'"><span class="mbox" aria-hidden="true"></span><span><b>Satu surat berisi beberapa sanksi?</b> Pilih lebih dari satu, lalu cek tarifnya satu per satu.</span></button>' : '';
+    const mgo = st.multi ? '<div class="mgo"><button class="btn" data-mgo="1"'+(st.msel.length?'':' disabled')+'>'+mgoText()+'</button><small class="fh">Pertanyaan lanjutan dijawab per sanksi. Tanggal terbit cukup diisi sekali.</small></div>' : '';
+    return '<section class="qcard" tabindex="-1"><h2>Sanksi apa yang '+(noDoc?'timbul atau akan timbul?':'tercantum di <b class="docb">SKP atau STP</b>?')+'</h2><p class="hint">'+
+      (noDoc ? 'Pilih sanksi yang timbul dari SPT tersebut.' : 'Cocokkan pasal yang disorot dengan pasal yang tertulis di SKP atau STP ('+bacaLink('lihat letaknya')+').')+' Daftar menyesuaikan jawaban sebelumnya.</p>'+mtog+'<p class="picklab">'+(st.multi?'Pilih semua sanksi yang tercantum':'Pilih salah satu')+'</p><div class="opts">'+body+'</div>'+mgo+'</section>';
+  }
+  const mgoText = () => st.msel.length>1 ? 'Lanjut dengan '+st.msel.length+' sanksi ›' : st.msel.length ? 'Lanjut dengan 1 sanksi ›' : 'Pilih minimal satu sanksi';
+
+  /* Beberapa sanksi dalam satu SKP atau STP: progres dan rekap. */
+  function curEntry(){
+    const r = resolve(st.a); if(r.q || !st.a.sanksi || !SANKSI[st.a.sanksi]) return null;
+    const o = OUT[r.out]; const pct = (o && r.tier>=0) ? o.tiers[r.tier].pct : null;
+    return {key:st.a.sanksi, pct:pct, nom:(st.nomSet && nomVal()) ? st.nom : '', a:Object.assign({}, st.a)};
+  }
+  function pushRekap(){
+    const e = curEntry(); if(!e) return;
+    const i = st.rekap.findIndex(x=>x.key===e.key);
+    if(i>=0) st.rekap[i] = e; else st.rekap.push(e);
+  }
+  function resetMulti(){ st.multi = false; st.msel = []; st.queue = []; st.rekap = []; }
+  function multiBar(r){
+    if(!st.queue.length && !st.rekap.length) return '';
+    const cur = st.a.sanksi && SANKSI[st.a.sanksi] && !st.rekap.some(x=>x.key===st.a.sanksi) ? st.a.sanksi : null;
+    const ce = (!r.q && cur) ? curEntry() : null;
+    const total = st.rekap.length + (cur?1:0) + st.queue.length;
+    const pctT = p => p==null ? 'tidak ada tarif' : p+'%';
+    const chip = (k,cls,lbl) => '<li class="'+cls+'"><span class="mi" aria-hidden="true"></span><span><b>'+SANKSI[k].t+'</b><small>'+SANKSI[k].p+(lbl?' · '+lbl:'')+'</small></span></li>';
+    let h = '<section class="multibar" aria-label="Sanksi dalam surat ini"><div class="mbhead"><p class="eyebrow">Satu surat, '+total+' sanksi</p>'+
+      (st.queue.length ? '<p class="mbstep">Sanksi '+(st.rekap.length+1)+' dari '+total+'</p>' : '')+'</div><ul class="mlist">'+
+      st.rekap.map(x=>chip(x.key,'ok',pctT(x.pct))).join('')+
+      (cur ? chip(cur,'now', r.q ? 'sedang dijawab' : 'sedang dilihat · '+pctT(ce&&ce.pct)) : '')+
+      st.queue.map(k=>chip(k,'next','berikutnya')).join('')+'</ul>';
+    if(!st.queue.length && !r.q) h = h.replace('<ul class="mlist">','<ul class="mlist" hidden>');
+    if(st.queue.length){
+      h += r.q ? '' : '<button class="btn" data-qnext="1">Lanjut ke sanksi berikutnya: '+SANKSI[st.queue[0]].t+' ›</button>';
+    } else if(!r.q){
+      const rows = st.rekap.concat(ce ? [ce] : []);
+      const nn = x => parseInt(String(x.nom||'').replace(/\D/g,''),10) || 0;
+      const any = rows.some(x=>nn(x));
+      let tS = 0, tB = 0;
+      const tr = rows.map(x=>{
+        const n = nn(x), pay = (n && x.pct!=null) ? n*(100-x.pct)/100 : (n||0);
+        tS += n; tB += pay;
+        return '<tr><td>'+SANKSI[x.key].t+'<small>'+SANKSI[x.key].p+'</small></td><td class="num" data-l="Tarif">'+pctT(x.pct)+'</td><td class="num" data-l="Sisa sanksi">'+(n?rp(n):'-')+'</td><td class="num" data-l="Tetap dibayar">'+(n?rp(pay):'-')+'</td></tr>';
+      }).join('');
+      h += '<div class="mtable"><table><thead><tr><th>Sanksi</th><th class="num">Tarif</th><th class="num">Sisa sanksi</th><th class="num">Tetap dibayar</th></tr></thead><tbody>'+tr+'</tbody>'+
+        (any ? '<tfoot><tr><td>Jumlah</td><td class="num"></td><td class="num" data-l="Sisa sanksi">'+rp(tS)+'</td><td class="num" data-l="Tetap dibayar">'+rp(tB)+'</td></tr></tfoot>' : '')+'</table></div>'+
+        (any ? '' : '<p class="hint">Isi Hitung nominal pada setiap sanksi untuk melihat jumlahnya.</p>')+
+        '<p class="hint">Semua sanksi ini diajukan dalam <b>satu permohonan</b> untuk satu SKP atau STP (Pasal 23 ayat (5) huruf c PMK 118/2024 s.t.d.d. PMK 71/2026). Tarif setiap sanksi mengikuti barisnya masing-masing di lampiran KEP-239/PJ/2026.</p>'+
+        '<div class="row">'+(ce && ce.pct!=null ? '<button class="btn" data-mkall="1">Buat surat untuk semua sanksi</button>' : '')+'<button class="btn ghost" data-mreset="1">Hapus rekap</button></div>';
+    }
+    return h+'</section>';
+  }
+  function fillAllFromResult(){
+    if(!fillFromResult()) return false;
+    const ce = curEntry(), f = st.f;
+    const rows = st.rekap.filter(x=>x.pct!=null && x.key!==ce.key).concat([ce]);
+    const first = rows[0];
+    f.sanksiKey = first.key; f.sanksiLbl = ''; f.tarif = first.pct; f.sanksi = first.nom || '';
+    f.sx = rows.slice(1).map(x=>({key:x.key, lbl:'', sanksi:x.nom||'', tarif:x.pct}));
+    f.sanksiTextEdit = false; autoKal(f);
+    st.fromRes = rows.length+' sanksi dari Tanya jawab';
+    return true;
+  }
+  function multiNext(){
+    pushRekap();
+    const nx = st.queue.shift();
+    st.keepT = st.a.tglT||st.keepT||''; st.keepB = st.a.tglB||st.keepB||'';
+    clearFrom('sanksi'); st.a.sanksi = nx; st.nom = ''; st.nomSet = false;
   }
 
   function questionHTML(r){
@@ -1935,7 +2076,8 @@ const IMG = {
     const sama = st.a.sanksi && !(ob && OBJEK[ob] && OBJEK[ob].auto);
     const opt = (attr,t,d) => '<button class="opt" '+attr+'><span class="t">'+t+'</span><span class="d">'+d+'</span></button>';
     return '<div class="lainbox" id="lain"><h3>Punya sanksi lain?</h3><div class="opts">'+
-      (sama ? opt('data-lain="1"','Cek sanksi lain dalam surat yang sama','Jawaban waktu terbit'+(st.a.objek?' dan jenis surat':'')+' tetap dipakai. Langsung pilih sanksinya.') : '')+
+      (st.queue.length ? '<button class="opt em" data-qnext="1"><span class="t">Lanjut ke sanksi berikutnya</span><span class="d">'+SANKSI[st.queue[0]].t+' ('+SANKSI[st.queue[0]].p+')</span></button>' : '')+
+      (sama && !st.queue.length ? opt('data-lain="1"','Cek sanksi lain dalam surat yang sama','Jawaban waktu terbit'+(st.a.objek?' dan jenis surat':'')+' tetap dipakai, dan sanksi ini masuk rekap.') : '')+
       opt('data-restart="1"', st.a.waktu==='belum' ? 'Mulai dari awal' : 'Cek surat lain','Mulai dari pertanyaan pertama untuk SKP atau STP yang lain.')+
       (extra||'')+'</div></div>';
   }
@@ -2093,103 +2235,67 @@ const IMG = {
   }
 
 
-  /* Cara menggunakan: tutorial dari mengisi Tanya jawab sampai membuat surat dan mengajukan permohonan. */
-  const CARA_TOC = [['c-mulai','Gambaran singkat'],['c-siap','Sebelum mulai'],['c-tanya','Mengisi Tanya jawab'],['c-hasil','Membaca hasil'],['c-surat','Membuat surat'],['c-aju','Mengajukan permohonan'],['c-lain','Tab lainnya'],['c-faq','Pertanyaan umum']];
+  /* Cara menggunakan: panduan singkat, satu baris per langkah. */
+  const CARA_TOC = [['c-mulai','Alur singkat'],['c-tanya','Tanya jawab'],['c-hasil','Halaman hasil'],['c-surat','Buat surat'],['c-aju','Mengajukan'],['c-faq','Pertanyaan umum']];
   function caraHTML(){
     const toc = '<nav class="ctoc" aria-label="Daftar isi"><p class="eyebrow">Daftar isi</p>'+CARA_TOC.map((x,i)=>'<button class="ctl" data-jump="'+x[0]+'"><i>'+(i+1)+'</i>'+x[1]+'</button>').join('')+
       '<div class="ctocgo"><button class="btn" data-tab="qa">Mulai tanya jawab</button></div></nav>';
     const flow = (n,tab,h,d,b) => '<div class="fstep"><span class="anum" aria-hidden="true">'+n+'</span><h3>'+h+'</h3><p>'+d+'</p><button class="btn ghost" data-tab="'+tab+'">'+b+'</button></div>';
-    const feat = (h,d) => '<div class="feat"><h4>'+h+'</h4><p>'+d+'</p></div>';
-    const step = (n,h,b) => '<li><span class="anum" aria-hidden="true">'+n+'</span><div class="abody"><h3>'+h+'</h3>'+b+'</div></li>';
+    const li = (h,d) => '<li><b>'+h+'</b>'+(d?'<span>'+d+'</span>':'')+'</li>';
+    const steps = arr => '<ol class="ringkas">'+arr.map(x=>li(x[0],x[1])).join('')+'</ol>';
+    const tip = t => '<p class="ctip">'+t+'</p>';
     const qa = (q,a) => '<details class="cfaq"><summary>'+q+'</summary><p>'+a+'</p></details>';
 
-    const s1 = `<section class="gsec" id="c-mulai"><p class="eyebrow">Panduan pemakaian</p><h2>Cara menggunakan pemandu ini</h2>
-      <p>Pemandu ini membantu Wajib Pajak, Wakil, Kuasa, dan petugas pajak memperkirakan tarif pengurangan atau penghapusan sanksi administratif menurut KEP-239/PJ/2026, lalu menyiapkan surat dan mengajukan permohonannya. Alurnya terdiri dari empat langkah.</p>
-      <div class="flow">`+
-        flow(1,'baca','Kenali suratnya','Temukan tanggal terbit, jenis surat, pasal sanksi, dan jumlah sanksi di SKP atau STP.','Buka Baca surat')+
-        flow(2,'qa','Cek tarifnya','Jawab beberapa pertanyaan singkat. Hasilnya tarif, syarat, langkah, dan batas waktu.','Buka Tanya jawab')+
-        flow(3,'surat','Buat suratnya','Surat permohonan dan dua surat pernyataan dibuat otomatis dalam satu file Word.','Buka Buat surat')+
-        flow(4,'ajukan','Ajukan permohonan','Sampaikan lewat Coretax atau langsung ke KPP paling lambat 1 Oktober 2028.','Buka Cara mengajukan')+
-      `</div>
-      <div class="note info"><p><b>Data tetap di perangkat Anda.</b> Isian di pemandu ini hanya diproses di perangkat yang dipakai, tidak dikirim ke mana pun, dan hilang saat halaman ditutup atau dimuat ulang.</p></div></section>`;
+    const s1 = '<section class="gsec" id="c-mulai"><p class="eyebrow">Panduan singkat</p><h2>Cara menggunakan</h2>'+
+      '<p>Cek tarif, buat surat, lalu ajukan. Siapkan SKP atau STP Anda.</p><div class="flow">'+
+        flow(1,'baca','Kenali surat','Lihat letak tanggal, pasal, dan jumlah sanksi.','Baca surat')+
+        flow(2,'qa','Cek tarif','Jawab beberapa pertanyaan singkat.','Tanya jawab')+
+        flow(3,'surat','Buat surat','Tiga surat jadi dalam file Word.','Buat surat')+
+        flow(4,'ajukan','Ajukan','Lewat Coretax atau ke KPP.','Cara mengajukan')+
+      '</div>'+tip('<b>Aman:</b> data hanya diproses di perangkat Anda dan tidak dikirim ke mana pun.')+'</section>';
 
-    const s2 = `<section class="gsec" id="c-siap"><h2>Sebelum mulai: siapkan suratnya</h2>
-      <p>Jawaban paling akurat bila SKP atau STP yang memuat sanksinya ada di tangan. Data yang dipakai:</p>
-      <div class="feats">`+
-        feat('Tanggal Penerbitan','Menentukan tabel lampiran yang dipakai: sebelum, atau pada dan setelah 8 Oktober 2026.')+
-        feat('Judul dan asal surat','Misalnya STP dari pengawasan, SKPKB hasil pemeriksaan, atau STP PBB.')+
-        feat('Pasal sanksi','Misalnya Pasal 7, Pasal 8 ayat (2), Pasal 9 ayat (2a), atau Pasal 13 ayat (2) UU KUP.')+
-        feat('Pokok pajak dan pelunasannya','Apakah pokok pajak sudah lunas, dan kapan dilunasi atau akan dilunasi.')+
-        feat('Jumlah sanksi','Dipakai untuk menghitung jumlah sanksi menurut Wajib Pajak.')+
-        feat('Tanggal bayar','Tanggal pelunasan atau pembayaran sebagian sanksi. Jika belum, isi tanggal rencananya.')+
-      `</div>
-      <p class="hint">Letak setiap data ditunjukkan dengan nomor pada contoh surat di tab `+bacaLink('Baca surat')+`. Tidak memegang surat? Nomor ketetapan dan tanggal jatuh temponya dapat dilihat di Coretax, menu Pembayaran › Pembuatan Kode Billing atas Tagihan Pajak.</p></section>`;
+    const s2 = '<section class="gsec" id="c-tanya"><h2>Tanya jawab</h2>'+steps([
+        ['Tekan kotak pilihan untuk menjawab.','Pertanyaan berikutnya menyesuaikan jawaban Anda.'],
+        ['Cocokkan pasal sanksi dengan yang tertulis di surat.',''],
+        ['Isi tanggal terbit dan tanggal bayar.','Boleh perkiraan. Format dd/mm/yyyy.'],
+        ['Tekan Lihat tarif dan langkahnya.','']
+      ])+tip('Satu STP berisi beberapa sanksi? Tekan <b>Pilih lebih dari satu</b> di pertanyaan sanksi.')+tip('Salah pilih? Tekan <b>Ubah</b> di kotak Jawaban Anda.')+'</section>';
 
-    const demoOpt = '<div class="demo" aria-hidden="true"><div class="opt"><span class="pasal">Pasal 7 ayat (1) UU KUP</span><span class="t">Denda keterlambatan penyampaian SPT</span><span class="d">Contoh tampilan pilihan. Tekan kotak pilihan untuk menjawab.</span></div></div>';
-    const s3 = `<section class="gsec" id="c-tanya"><h2>Mengisi Tanya jawab</h2>
-      <p>Tab Tanya jawab selalu terbuka pertama kali. Setiap pertanyaan dijawab dengan menekan salah satu kotak pilihan bergaris biru. Pertanyaan berikutnya menyesuaikan jawaban sebelumnya, jadi tidak semua orang mendapat pertanyaan yang sama.</p>`+demoOpt+
-      `<ol class="alur">`+
-        step(1,'Kapan surat terbit?','<p>Pilih <b>Sebelum 8 Oktober 2026</b>, <b>Pada atau setelah 8 Oktober 2026</b>, atau <b>Belum ada SKP atau STP</b>. Surat yang masih ditunggu, misalnya hasil pemeriksaan atau tindak lanjut SP2DK, termasuk "Pada atau setelah". Bagian <b>Cara menentukan pilihan</b> di bawah kotak pilihan membantu bila ragu.</p>')+
-        step(2,'Surat apa?','<p>Pilih jenis surat sesuai judul dan asalnya. Keterangan miring di setiap pilihan memberi contohnya.</p>')+
-        step(3,'Sanksi apa?','<p>Cocokkan pasal pada label biru dengan pasal yang tertulis di surat. Jika sanksinya tidak ada di daftar, pilih "Sanksi saya tidak ada di daftar".</p>')+
-        step(4,'Pertanyaan tambahan','<p>Muncul hanya bila diperlukan, misalnya status SPT, kapan SPT disampaikan, keberatan, atau pelunasan pokok pajak.</p>')+
-        step(5,'Periode atau tanggal','<p>Pilih periode pembayaran, atau isi <b>tanggal terbit</b> dan <b>tanggal bayar</b>. Keduanya boleh perkiraan. Tekan <b>Lihat tarif dan langkahnya</b> untuk melihat hasilnya.</p>')+
-      `</ol>
-      <div class="note info"><p><b>Salah pilih?</b> Semua jawaban tampil di kotak <b>Jawaban Anda</b> (di layar komputer ada di sisi kanan). Tekan <b>Ubah</b> pada baris yang ingin diganti tanpa mengulang dari awal.</p></div></section>`;
+    const s3 = '<section class="gsec" id="c-hasil"><h2>Halaman hasil</h2>'+
+      '<div class="demo row" aria-hidden="true"><span class="tile t100 mini">100%<small>pengurangan</small></span><span class="tile t50 mini">50%<small>pengurangan</small></span><p class="hint">Makin pekat warnanya, makin besar pengurangannya. Batas waktu disorot: <mark class="hi">paling lambat 31 Des 2026</mark>.</p></div>'+
+      steps([
+        ['Tarif dan Hitung nominal','Persentase, batas waktu, dan sanksi yang dihapus.'],
+        ['Semua tarif','Syarat setiap tarif pada baris lampiran.'],
+        ['Syarat dan langkah','Yang perlu dilakukan, berurutan.'],
+        ['Dokumen dan cara mengajukan','Daftar centang, lalu Coretax atau KPP.'],
+        ['Punya sanksi lain?','Cek sanksi atau surat berikutnya.']
+      ])+tip('Tekan <b>Salin ringkasan</b> untuk menempel hasil ke WhatsApp atau catatan.')+'</section>';
 
-    const s4 = `<section class="gsec" id="c-hasil"><h2>Membaca halaman hasil</h2>
-      <p>Halaman hasil disusun dari yang paling penting. Di layar komputer, menu <b>Lompat ke</b> ada di sisi kanan. Di HP, menu itu ada di bawah kotak tarif.</p>
-      <div class="demo row" aria-hidden="true"><span class="tile t100 mini">100%<small>pengurangan</small></span><span class="tile t50 mini">50%<small>pengurangan</small></span><p class="hint">Makin pekat warna teal-nya, makin besar pengurangannya. Tindakan dan batas waktunya disorot seperti ini: <mark class="hi">paling lambat 31 Des 2026</mark>.</p></div>
-      <div class="feats">`+
-        feat('Kotak tarif','Persentase pengurangan, ringkasan jawaban, batas waktu, dan peringatan syarat bila ada.')+
-        feat('Hitung nominal','Tepat di samping kotak tarif. Isi sisa sanksi per 8 Oktober 2026 untuk melihat sanksi yang dihapus dan yang tetap dibayar.')+
-        feat('Saran tarif lebih tinggi','Jika tarif yang lebih besar masih bisa dikejar, tampil batas waktunya dan tombol untuk melihatnya.')+
-        feat('Semua tarif','Semua tarif pada baris lampiran beserta syarat dan nominalnya. Tarif yang sesuai jawaban diberi bingkai.')+
-        feat('Permohonan pertama atau kedua','Peringatan: permohonan paling banyak dua kali, dan permohonan kedua paling lama 3 bulan sejak keputusan atas permohonan pertama dikirim.')+
-        feat('Syarat umum','Syarat yang berlaku untuk semua tarif, misalnya surat pernyataan format F dan G.')+
-        feat('Yang perlu dilakukan','Langkah berurutan beserta batas waktunya.')+
-        feat('Siapkan dokumen','Daftar centang dokumen untuk kasus ini. Tombol <b>Buat surat dengan data ini</b> membawa data ke tab Buat surat.')+
-        feat('Ajukan permohonan','Dua menu lipat: <b>Lewat Coretax</b> (jalur menu, isian formulir khusus kasus ini, dan alasan yang dapat disalin) serta <b>Langsung ke KPP atau lewat pos</b>. Klik untuk membuka.')+
-        feat('Salin ringkasan','Menyalin hasil dalam bentuk teks, siap ditempel ke WhatsApp, email, atau catatan.')+
-        feat('Punya sanksi lain?','Cek sanksi lain dalam surat yang sama, cek surat lain, atau ubah tanggal saja. Di HP tersedia juga tombol melayang <b>↻ Cek sanksi lain</b>.')+
-      `</div></section>`;
+    const s4 = '<section class="gsec" id="c-surat"><h2>Buat surat</h2>'+steps([
+        ['Isi identitas di bagian 1 dan 2.','Cukup sekali untuk semua surat.'],
+        ['Isi SKP atau STP dan sanksinya di bagian 3 dan 4.','Tekan <b>Isi dari hasil Tanya jawab</b> agar terisi otomatis.'],
+        ['Centang kelengkapan di bagian 5.',''],
+        ['Tekan + Simpan ke daftar.','Ulangi untuk SKP atau STP lain.'],
+        ['Centang, lalu unduh.','Pilih 1 file Word atau ZIP.']
+      ])+tip('Satu STP berisi beberapa sanksi? Tekan <b>+ Tambah sanksi lain</b>. Surat pernyataan ditandatangani di atas meterai.')+'</section>';
 
-    const s5 = `<section class="gsec" id="c-surat"><h2>Membuat surat dengan tab Buat surat</h2>
-      <p>Setiap SKP atau STP mendapat tiga surat: surat permohonan (format Lampiran C PMK 71/2026), surat pernyataan tidak mengajukan gugatan (format F), dan surat pernyataan kekhilafan (format G). Satu permohonan untuk satu SKP atau STP, dan beberapa surat dapat disiapkan dalam satu kali kerja.</p>
-      <ol class="alur">`+
-        step(1,'Isi identitas sekali','<p><b>Bagian 1 Penanda tangan:</b> Wajib Pajak, Wakil, atau Kuasa, beserta nama, NPWP, jabatan, alamat, dan telepon. Untuk Wakil dan Kuasa muncul isian data Wajib Pajak yang diwakili. <b>Bagian 2 Surat permohonan:</b> KPP tujuan, kota, dan tanggal surat. Data ini dipakai untuk semua surat.</p><p class="hint">Saat pertama dibuka, formulir berisi data contoh yang ditandai <span class="exchip">Berisi data contoh</span>. Tekan <b>Kosongkan semua isian</b> untuk mulai dari kosong.</p>')+
-        step(2,'Isi data SKP atau STP','<p>Tekan <b>Isi dari hasil Tanya jawab</b> bila sudah menjawab Tanya jawab. Untuk sanksi kedua dan seterusnya di surat yang sama, cek lewat Punya sanksi lain? di halaman hasil, lalu tekan <b>+ Tambahkan sebagai sanksi berikutnya</b>. Atau atau isi sendiri <b>bagian 3</b>: jenis surat, nomor, tanggal terbit (ketik dd/mm/yyyy atau pilih dari ikon kalender), <b>jenis pajak</b>, serta <b>masa atau tahun pajak</b>. Di bagian ini juga ada kolom <b>nomor surat permohonan</b>; bila dikosongkan, di surat tertulis "-". Jenis pajak dan masa dipilih dari daftar, jadi formatnya seragam. Untuk PBB ditambah NOP dan alamat objek pajak.</p>')+
-        step(3,'Pilih sanksi dan tarif','<p><b>Bagian 4:</b> pilih sanksi sesuai pasal yang tertulis di surat, isi sisa sanksi per 8 Oktober 2026, dan pilih tarifnya. Bila satu SKP atau STP memuat beberapa sanksi, misalnya denda Pasal 7 dan bunga Pasal 9, tekan <b>+ Tambah sanksi lain</b>. Semuanya tetap satu permohonan: rinciannya masuk ke tabel di surat permohonan, dan kalimat surat pernyataan G menyebut semua pasalnya secara otomatis. Bingung memilih tarif? Cek di Tanya jawab. Di <b>bagian 5 Kelengkapan</b>, centang dokumen yang dilampirkan. Ada pengingat bila dokumen utama belum dicentang, dan tombol <b>+ Tambah kelengkapan lain</b> untuk dokumen tambahan. Alasan permohonan di <b>bagian 6</b> terisi otomatis.</p>')+
-        step(4,'Simpan ke daftar','<p>Tekan <b>+ Simpan ke daftar</b>. Bagian 3 sampai 6 dikosongkan untuk SKP atau STP berikutnya, sedangkan identitas tetap terisi. Ulangi untuk setiap surat. Di <b>Daftar surat</b>, setiap butir dapat diubah atau dihapus, dan tombol <b>Kosongkan daftar</b> menghapus semuanya.</p>')+
-        step(5,'Centang dan unduh','<p>Centang surat yang ingin diunduh, lalu pilih <b>1 file Word</b> (praktis untuk dicetak sekaligus) atau <b>ZIP</b> (satu file Word per SKP atau STP, praktis untuk diunggah di Coretax). Pratinjau menampilkan ketiga halaman sekaligus; geser ke samping untuk memeriksa surat lain di daftar. Untuk satu set saja, tekan <b>Unduh set ini</b> di bagian pratinjau. Cetak, lalu tanda tangani. Kedua surat pernyataan ditandatangani di atas meterai.</p>')+
-      `</ol></section>`;
+    const s5 = '<section class="gsec" id="c-aju"><h2>Mengajukan</h2>'+
+      '<p>Paling lambat <b>1 Oktober 2028</b>. Pengurangan tidak diberikan otomatis.</p>'+steps([
+        ['Lewat Coretax','Scan dokumen, isi formulir, unggah, lalu kirim dengan passphrase.'],
+        ['Langsung ke KPP','Serahkan sendiri, atau kirim lewat pos atau kurir.']
+      ])+tip('Rincian dan template ada di tab '+tabLink('ajukan','Cara mengajukan')+'.')+'</section>';
 
-    const s6 = `<section class="gsec" id="c-aju"><h2>Mengajukan permohonan</h2>
-      <p>Tab `+tabLink('ajukan','Cara mengajukan')+` merangkum alur pengajuan untuk semua tarif. Permohonan disampaikan paling lambat <b>1 Oktober 2028</b> dan pengurangan tidak diberikan otomatis.</p>
-      <div class="feats">`+
-        feat('Cara 1 · Lewat Coretax','Scan semua dokumen yang sudah ditandatangani, isi formulir permohonan sesuai panduan isian, unggah dokumennya, lalu kirim dengan passphrase.')+
-        feat('Cara 2 · Langsung ke KPP','Sampaikan surat permohonan beserta lampiran aslinya ke KPP tempat Wajib Pajak terdaftar, atau kirim lewat pos, ekspedisi, atau kurir.')+
-        feat('Kalkulator isian Coretax','Isi sisa sanksi dan tarif untuk mengetahui angka di kolom Jumlah Sanksi Administratif Menurut Wajib Pajak.')+
-        feat('Template dan panduan','Folder Google Drive berisi template surat, aturan terkait, buku pedoman PSA dari DJP, dan PDF langkah penginputan di Coretax.')+
-      `</div></section>`;
-
-    const s7 = `<section class="gsec" id="c-lain"><h2>Tab lainnya</h2><div class="feats">`+
-        feat('Baca surat','Contoh format STP dan SKPKB dengan nomor 1 sampai 9. Arahkan kursor atau ketuk butir penjelasan untuk menyorot bagian yang sama di gambar. Tekan <b>Perbesar gambar</b> bila tulisannya kecil.')+
-        feat('Hubungi saya','Kontak untuk pertanyaan, masukan, atau laporan bila menemukan hal yang perlu diperbaiki di pemandu ini.')+
-      `</div></section>`;
-
-    const s9 = '<section class="gsec" id="c-faq"><h2>Pertanyaan umum tentang pemandu ini</h2><div class="faqs">'+
-      qa('Apakah hasil pemandu ini pasti disetujui?','Tidak. Hasil pemandu ini adalah panduan, bukan keputusan. Keputusan atas permohonan ada pada Direktorat Jenderal Pajak.')+
-      qa('Tanggal terbit atau tanggal bayar belum pasti. Bagaimana mengisinya?','Isi perkiraan tanggalnya. Halaman hasil memberi catatan bila tarifnya masih perkiraan, dan permohonan baru dapat diajukan setelah surat terbit.')+
-      qa('Sanksi saya tidak ada di daftar pilihan.','Pilih "Sanksi saya tidak ada di daftar" atau "Di luar pilihan di atas", lalu konfirmasikan ke Kring Pajak 1500200 atau KPP tempat Wajib Pajak terdaftar.')+
-      qa('Apakah data yang saya isi tersimpan?','Tidak. Data, termasuk daftar surat, hanya diproses di perangkat yang dipakai dan hilang saat halaman ditutup atau dimuat ulang. Simpan file Word hasil unduhan bila suratnya akan dipakai lagi.')+
-      qa('Tombol Unduh Word tidak bekerja.','Jika halaman dibuka dari dalam aplikasi lain, misalnya WhatsApp atau Instagram, buka halaman di browser seperti Chrome, Edge, atau Safari, lalu coba lagi.')+
-      qa('Bisakah membuat surat untuk beberapa SKP atau STP sekaligus?','Bisa. Di tab Buat surat, isi identitas sekali, lalu simpan setiap SKP atau STP ke daftar dengan tombol "+ Simpan ke daftar". Centang surat yang diinginkan, lalu unduh sekaligus dalam satu file Word atau dalam file ZIP berisi file terpisah.')+
-      qa('Bagaimana jika ini permohonan kedua?','Permohonan dapat diajukan paling banyak dua kali. Permohonan kedua diajukan paling lama 3 bulan sejak tanggal surat keputusan atas permohonan pertama dikirim. Untuk denda PBB, permohonan hanya satu kali (Pasal 24 PMK 118/2024 s.t.d.d. PMK 71/2026).')+
-      qa('Apakah bisa dipakai di HP?','Bisa. Tampilan menyesuaikan ukuran layar. Untuk mengisi formulir surat yang panjang, layar komputer atau laptop lebih nyaman.')+
+    const s6 = '<section class="gsec" id="c-faq"><h2>Pertanyaan umum</h2><div class="faqs">'+
+      qa('Apakah hasilnya pasti disetujui?','Tidak. Ini panduan. Keputusan ada pada DJP.')+
+      qa('Tanggal belum pasti?','Isi perkiraan. Hasilnya akan diberi catatan.')+
+      qa('Sanksi saya tidak ada di daftar?','Pilih "Sanksi saya tidak ada di daftar", lalu tanya Kring Pajak 1500200.')+
+      qa('Apakah data saya tersimpan?','Tidak. Data hilang saat halaman ditutup. Simpan file Word hasil unduhan.')+
+      qa('Tombol unduh tidak bekerja?','Buka halaman di Chrome, Edge, atau Safari, bukan dari dalam WhatsApp atau Instagram.')+
+      qa('Ini permohonan kedua?','Boleh, paling lama 3 bulan sejak keputusan pertama dikirim. Paling banyak dua kali. Denda PBB hanya sekali.')+
+      qa('Ada masukan atau pertanyaan?','Kirim lewat tab '+tabLink('kontak','Hubungi saya')+'.')+
       '</div></section>';
 
-    return '<div class="cara">'+toc+'<div class="cmain">'+s1+s2+s3+s4+s5+s6+s7+s9+'</div></div>';
+    return '<div class="cara">'+toc+'<div class="cmain">'+s1+s2+s3+s4+s5+s6+'</div></div>';
   }
 
   /* Hubungi saya */
@@ -2659,6 +2765,18 @@ const IMG = {
     const i = Math.round(tr.scrollLeft/tr.clientWidth);
     if(i!==st.pvi){ st.pvi = i; pvLabel(); }
   }, true);
+  /* Catatan versi: label versi bisa diklik */
+  (function(){
+    const p = document.getElementById('vlog'), b = document.querySelector('[data-vlog]');
+    if(!p || !b) return;
+    const set = on => {
+      if(on){ const W = p.parentElement.clientWidth, w = Math.min(380, W); p.style.top = (b.offsetTop + b.offsetHeight + 8)+'px'; p.style.left = Math.max(0, Math.min(b.offsetLeft, W - w))+'px'; }
+      p.hidden = !on; b.setAttribute('aria-expanded', on);
+    };
+    b.addEventListener('click', e => { e.stopPropagation(); set(p.hidden); });
+    document.addEventListener('click', e => { if(!p.hidden && (e.target.closest('[data-vlogx]') || !p.contains(e.target))) set(false); });
+    document.addEventListener('keydown', e => { if(e.key==='Escape' && !p.hidden){ set(false); b.focus(); } });
+  })();
   document.addEventListener('keydown', function(e){
     if(e.target && e.target.id==='pvtrack' && (e.key==='ArrowLeft' || e.key==='ArrowRight')){ e.preventDefault(); pvSet(st.pvi + (e.key==='ArrowRight'?1:-1), true); }
   });
@@ -2766,6 +2884,7 @@ const IMG = {
     docItems(o,r).forEach(x=>L1.push('- '+x.n+(x.d?' ('+x.d+')':'')));
     L1.push('Ajukan paling lambat 1 Oktober 2028 lewat Coretax ('+AJU_PATH.join(' > ')+'), atau langsung ke KPP tempat Wajib Pajak terdaftar (bisa juga lewat pos, ekspedisi, atau kurir). Template dan panduan: '+TEMPLATE_URL);
     if(r.tier>=0){ const pc=o.tiers[r.tier].pct; L1.push('Isian Coretax: Keadaan Kahar = Tidak; Pengurangan/Penghapusan = '+(pc===100?'Penghapusan':'Pengurangan')+'; Jumlah sanksi menurut WP = '+jmlText(pc)+'; Alasan: '+alasanText(pc)); }
+    if(st.rekap.length){ L1.push('Sanksi lain dalam surat yang sama (satu permohonan):'); st.rekap.forEach(x=>L1.push('- '+SANKSI[x.key].t+' ('+SANKSI[x.key].p+'): '+(x.pct==null?'tidak ada tarif':x.pct+'%')+(x.nom?', sisa sanksi Rp '+x.nom:''))); }
     L1.push('Catatan: perkiraan dari alat bantu. Keputusan ada pada DJP.');
     return L1.join('\n');
   }
@@ -2801,13 +2920,13 @@ const IMG = {
     const r = resolve(st.a);
     st.side = '';
     const main = r.q ? questionHTML(r) : resultHTML(r);
-    view.innerHTML = '<div class="qagrid"><aside class="qside" aria-label="Ringkasan jawaban">'+st.side+trailHTML()+sideNav(r)+'</aside><div class="qmain">'+main+'</div></div>'+
+    view.innerHTML = '<div class="qagrid"><aside class="qside" aria-label="Ringkasan jawaban">'+st.side+trailHTML()+sideNav(r)+'</aside><div class="qmain">'+multiBar(r)+main+'</div></div>'+
       (r.q ? '' : '<button class="fab" data-jump="lain" aria-label="Cek sanksi lain">&#8635; Cek sanksi lain</button>');
     document.body.classList.toggle('hasfab', !r.q);
     if(!r.q){ updateCalc(); watchFab(); }
     if(focus){
       const el = view.querySelector('.qcard,.verdict');
-      if(el){ el.focus({preventScroll:true}); el.scrollIntoView({block:'nearest'}); }
+      if(el){ el.focus({preventScroll:true}); (view.querySelector('.multibar')||el).scrollIntoView({block:'nearest'}); }
     }
   }
 
@@ -2859,20 +2978,39 @@ const IMG = {
     if(t.dataset.bclear2){ st.batch = []; st.bi = -1; st.bask = false; st.bmsg = 'Daftar surat dikosongkan.'; rerender(); return; }
     if(t.dataset.jump){ const el = document.getElementById(t.dataset.jump); if(el) el.scrollIntoView({block:'start'}); return; }
     if(t.dataset.zoom){ const box = t.closest('.annfig').querySelector('.annbox'); const z = box.classList.toggle('zoom'); t.textContent = z ? 'Perkecil gambar' : 'Perbesar gambar'; return; }
+    if(t.dataset.multi){ st.multi = !st.multi; st.msel = []; render(false); return; }
+    if(t.dataset.msel){
+      const k = t.dataset.msel, i = st.msel.indexOf(k);
+      if(i>=0) st.msel.splice(i,1); else st.msel.push(k);
+      t.setAttribute('aria-pressed', i<0);
+      const g = view.querySelector('[data-mgo]'); if(g){ g.textContent = mgoText(); g.disabled = !st.msel.length; }
+      return;
+    }
+    if(t.dataset.mgo){
+      if(!st.msel.length) return;
+      const list = sanksiList(st.a), sel = list.filter(k=>st.msel.includes(k));
+      st.queue = sel.slice(1); st.multi = false; st.msel = [];
+      setAnswer('sanksi', sel[0]); render(true); return;
+    }
+    if(t.dataset.qnext){ multiNext(); render(true); const q = view.querySelector('.qagrid'); if(q) q.scrollIntoView({block:'start'}); return; }
+    if(t.dataset.mkall){ fillAllFromResult(); goTab('surat', true); return; }
+    if(t.dataset.mreset){ resetMulti(); render(false); return; }
     if(t.dataset.pick){
       const k = t.dataset.pick, v = t.dataset.v;
+      if(k==='waktu' || k==='objek') resetMulti();
       setAnswer(k,v);
       if(k==='objek' && OBJEK[v] && OBJEK[v].auto) st.a.sanksi = OBJEK[v].auto;
       render(true); return;
     }
     if(t.dataset.edit){
       const k = t.dataset.edit;
+      if(k==='waktu' || k==='objek') resetMulti();
       if(k==='tglT'){ st.keepT = st.a.tglT||''; st.keepB = st.a.tglB||''; }
       clearFrom(k); render(true); return;
     }
     if(t.dataset.setb){ st.a.tglB = t.dataset.setb; st.keepB = t.dataset.setb; render(true); return; }
-    if(t.dataset.lain){ st.keepT = st.a.tglT||''; st.keepB = st.a.tglB||''; clearFrom('sanksi'); render(true); const tr = view.querySelector('.qagrid'); if(tr) tr.scrollIntoView({block:'start'}); return; }
-    if(t.dataset.restart){ st.a={}; st.err=''; st.keepT=''; st.keepB=''; render(false); window.scrollTo({top:0}); return; }
+    if(t.dataset.lain){ pushRekap(); st.nom = ''; st.nomSet = false; st.keepT = st.a.tglT||''; st.keepB = st.a.tglB||''; clearFrom('sanksi'); render(true); const tr = view.querySelector('.qagrid'); if(tr) tr.scrollIntoView({block:'start'}); return; }
+    if(t.dataset.restart){ resetMulti(); st.a={}; st.err=''; st.keepT=''; st.keepB=''; render(false); window.scrollTo({top:0}); return; }
     if(t.dataset.copy){ copyText(t, summaryText()); return; }
     if(t.dataset.copyval){ copyText(t, t.dataset.copyval); return; }
     if(t.dataset.hitung){
@@ -2905,7 +3043,7 @@ const IMG = {
     if(t.id==='nom'){
       const digits = t.value.replace(/\D/g,'').slice(0,15);
       t.value = digits ? Number(digits).toLocaleString('id-ID') : '';
-      st.nom = t.value; st.nomSet = true; updateCalc(); return;
+      st.nom = t.value; st.nomSet = true; updateCalc(); const mb = view.querySelector('.multibar'); if(mb && !st.queue.length){ const tmp = document.createElement('div'); tmp.innerHTML = multiBar(resolve(st.a)); if(tmp.firstChild) mb.replaceWith(tmp.firstChild); } return;
     }
     if(t.id==='ajNom'){
       const digits = t.value.replace(/\D/g,'').slice(0,15);
