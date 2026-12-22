@@ -197,7 +197,7 @@ mark.hi{background:var(--warn-soft);color:var(--ink);font-weight:700;padding:1px
 .dlead{font-size:14px}
 .datebox .errmsg:empty{display:none}
 .tiers-eb{margin-top:8px}
-.field label{font-size:13px;font-weight:600}
+.field label,.field .flab{font-size:13px;font-weight:600}
 .fh{display:grid;gap:3px;font-size:12.5px;line-height:1.45;color:var(--muted)}
 .fh b{color:var(--ink);font-weight:600}
 .field label em{font:500 10px var(--font-mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-left:6px}
@@ -804,8 +804,8 @@ mark.hi{background:var(--coral-soft);box-shadow:inset 0 -2px 0 var(--coral)}
   <header class="top">
     <div class="tophead">
     <p class="eyebrow">KEP-239/PJ/2026 · PMK 118/2024 s.t.d.d. PMK 71/2026</p>
-    <h1>Pemandu Pengurangan Sanksi <button class="ver" data-vlog="1" aria-expanded="false" aria-controls="vlog" title="Lihat catatan versi">Versi 2.4 <span aria-hidden="true">ⓘ</span></button></h1>
-    <div class="vlog" id="vlog" role="dialog" aria-label="Catatan versi" hidden><div class="vlhead"><p>Catatan versi</p><button class="vlx" data-vlogx="1" aria-label="Tutup">&times;</button></div><ol class="vll"><li><p class="vlh"><b>Versi 2.4</b><span>12 Des 2026</span></p><ul><li>Pilih beberapa sanksi dalam satu STP, lalu buat suratnya sekaligus.</li><li>Panduan Cara menggunakan lebih ringkas.</li><li>Tombol Ulang mengambang di Tanya jawab.</li></ul></li><li><p class="vlh"><b>Versi 2.3</b><span>11 Des 2026</span></p><ul><li>Nomor surat permohonan pindah ke bagian 3.</li><li>Peringatan NPWP dan tanggal surat.</li></ul></li><li><p class="vlh"><b>Versi 2.2</b><span>11 Des 2026</span></p><ul><li>Buat surat: satu SKP/STP bisa berisi beberapa sanksi.</li><li>Tanggal ditulis dd/mm/yyyy.</li></ul></li><li><p class="vlh"><b>Versi 2.1</b><span>11 Des 2026</span></p><ul><li>Formulir Kirim pesan di tab Hubungi saya.</li></ul></li><li><p class="vlh"><b>Versi 2.0</b><span>9 Des 2026</span></p><ul><li>Tampilan baru bernuansa taxyapper.</li><li>Daftar surat: unduh banyak surat sekaligus.</li><li>Pratinjau 3 halaman surat.</li><li>Tab Cara menggunakan dan Hubungi saya.</li></ul></li></ol></div>
+    <h1>Pemandu Pengurangan Sanksi <button class="ver" data-vlog="1" aria-expanded="false" aria-controls="vlog" title="Lihat catatan versi">Versi 2.6 <span aria-hidden="true">ⓘ</span></button></h1>
+    <div class="vlog" id="vlog" role="dialog" aria-label="Catatan versi" hidden><div class="vlhead"><p>Catatan versi</p><button class="vlx" data-vlogx="1" aria-label="Tutup">&times;</button></div><ol class="vll"><li><p class="vlh"><b>Versi 2.6</b><span>22 Des 2026</span></p><ul><li>Bunga pembetulan SPT: ditanyakan juga kapan kurang bayarnya dilunasi.</li><li>Bunga telat bayar: istilah "dibayar" menjadi "dilunasi".</li></ul></li><li><p class="vlh"><b>Versi 2.5</b><span>22 Des 2026</span></p><ul><li>Pilihan tanggal lapor dan status SPT untuk denda telat lapor lebih jelas.</li><li>Buat surat: pilih Orang Pribadi atau Badan, lalu penanda tangannya.</li></ul></li><li><p class="vlh"><b>Versi 2.4</b><span>12 Des 2026</span></p><ul><li>Pilih beberapa sanksi dalam satu STP, lalu buat suratnya sekaligus.</li><li>Panduan Cara menggunakan lebih ringkas.</li><li>Tombol Ulang mengambang di Tanya jawab.</li></ul></li><li><p class="vlh"><b>Versi 2.3</b><span>11 Des 2026</span></p><ul><li>Nomor surat permohonan pindah ke bagian 3.</li><li>Peringatan NPWP dan tanggal surat.</li></ul></li><li><p class="vlh"><b>Versi 2.2</b><span>11 Des 2026</span></p><ul><li>Buat surat: satu SKP/STP bisa berisi beberapa sanksi.</li><li>Tanggal ditulis dd/mm/yyyy.</li></ul></li><li><p class="vlh"><b>Versi 2.1</b><span>11 Des 2026</span></p><ul><li>Formulir Kirim pesan di tab Hubungi saya.</li></ul></li><li><p class="vlh"><b>Versi 2.0</b><span>9 Des 2026</span></p><ul><li>Tampilan baru bernuansa taxyapper.</li><li>Daftar surat: unduh banyak surat sekaligus.</li><li>Pratinjau 3 halaman surat.</li><li>Tab Cara menggunakan dan Hubungi saya.</li></ul></li></ol></div>
     <p class="byline">by <a href="https://taxyapper.my.id" target="_blank" rel="noopener">taxyapper</a></p>
     <p class="lede">Jawab beberapa pertanyaan singkat: kapan surat terbit, suratnya apa, sanksinya apa, lalu kapan pajak atau sanksinya dibayar. Hasilnya tarif pengurangan menurut lampiran KEP-239/PJ/2026, langkah yang perlu dilakukan, dan batas waktunya.</p>
     </div>
@@ -925,7 +925,7 @@ const K_F = ['STP atau STP PBB diterbitkan dalam periode 8 Oktober 2026 sampai d
 const K_E = ['SKP, SKP PBB, STP, atau STP PBB diterbitkan sebelum 8 Oktober 2026','Pokok pajak, utang pajak, dan/atau sebagian sanksi dibayar sampai dengan 30 Juni 2027'];
 const K_D = ['SKP, SKP PBB, atau STP hasil pemeriksaan diterbitkan dalam periode 8 Oktober 2026 sampai dengan 30 Juni 2027','Pokok pajak terutang dibayar atau disetor sampai dengan 30 Juni 2027'];
 const NOTE_SEBELUM = 'Jika SPT atau pembetulannya sudah disampaikan sebelum 8 Oktober 2026, yang berlaku Lampiran A huruf f: bayar 10% atau 25% dari sanksi setelah STP terbit.';
-const NOTE_P9 = 'Untuk bunga Pasal 9, tarif 90% atau 75% dipakai jika pajak dibayar dan SPT dilaporkan sebelum 8 Oktober 2026. Jika salah satunya sebelum dan yang lain sesudah 8 Oktober 2026, konfirmasikan ke Kring Pajak 1500200 atau KPP.';
+const NOTE_P9 = 'Untuk bunga Pasal 9, tarif 90% atau 75% dipakai jika pajak dilunasi dan SPT dilaporkan sebelum 8 Oktober 2026. Jika salah satunya sebelum dan yang lain sesudah 8 Oktober 2026, konfirmasikan ke Kring Pajak 1500200 atau KPP.';
 const ASK_P = 'Kapan sebagian sanksi dibayar, dan berapa persen?';
 const NONE_P = 'Di luar periode di atas, belum dibayar, atau persentase yang dibayar tidak sesuai';
 const NONE_L = 'Dilunasi setelah 30 Juni 2027, atau belum dilunasi';
@@ -969,13 +969,13 @@ const OUT = {
   b2b:{
     tahap:'t2', name:'Pengawasan: pembetulan SPT', ref:'Lampiran A · Diktum KESATU huruf b', mode:'win', kind:'betul',
     ask:'Kapan pembetulan SPT disampaikan?',
-    hint:'Tarif ditentukan oleh tanggal pembetulan. Kekurangan pajaknya juga harus dibayar atau disetor pada 8 Okt 2026 s.d. 30 Jun 2027.',
-    none:'Pembetulan disampaikan setelah 30 Juni 2027, atau kekurangan pajaknya tidak dibayar dalam periode kebijakan',
+    hint:'Tarif ditentukan oleh tanggal pembetulan. Kurang bayarnya juga harus dilunasi pada 8 Okt 2026 s.d. 30 Jun 2027.',
+    none:'Pembetulan disampaikan setelah 30 Juni 2027, atau kurang bayarnya tidak dilunasi dalam periode kebijakan',
     kondisi:[K_SPT,'Pembetulan dengan kemauan sendiri (termasuk pembetulan karena SP2DK atau surat imbauan), disampaikan dan dibayar atau disetor dalam periode 8 Oktober 2026 sampai dengan 30 Juni 2027'],
     syarat:['Pembetulan Surat Pemberitahuan dilakukan dalam periode tarif yang bersangkutan.'],
     scope:[['b','p8']],
     tiers:CAL3(p=>'Pembetulan Surat Pemberitahuan dilakukan dalam periode '+p+'.'),
-    notes:['Contoh kasus lampiran: pembetulan SPT Tahunan 2025 pada 31 Des 2026 mendapat 100%, 31 Mar 2027 mendapat 50%, 30 Jun 2027 mendapat 25%, dan 1 Jul 2027 tidak mendapat pengurangan.',NOTE_SEBELUM]
+    notes:['Contoh kasus lampiran: pembetulan SPT Tahunan 2025 pada 31 Des 2026 mendapat 100%, 31 Mar 2027 mendapat 50%, 30 Jun 2027 mendapat 25%, dan 1 Jul 2027 tidak mendapat pengurangan.','Jika sebagian kurang bayar sudah dibayar sebelum 8 Oktober 2026 dan sisanya dilunasi dalam periode kebijakan, pengurangan berlaku atas seluruh bunga dalam STP. Jika seluruhnya sudah lunas sebelum 8 Oktober 2026, termasuk dengan deposit yang disetor sebelum tanggal itu, bunga pembetulan ini tidak termasuk. Untuk kondisi seperti ini, konfirmasikan ke KPP tempat Wajib Pajak terdaftar.',NOTE_SEBELUM]
   },
   b2c:{
     tahap:'t2', name:'Pengawasan: pajak dalam SPT terlambat dibayar', ref:'Lampiran A · Diktum KESATU huruf c', mode:'win', kind:'setor',
@@ -986,7 +986,7 @@ const OUT = {
     syarat:['Penyampaian Surat Pemberitahuan dilakukan dalam periode tarif yang bersangkutan.','Pokok pajak dibayar atau disetor mulai 8 Oktober 2026, paling lambat 30 Juni 2027.'],
     scope:[['c','p9']],
     tiers:CAL3(p=>'Penyampaian Surat Pemberitahuan dilakukan dalam periode '+p+'.'),
-    notes:['Jika pajak dibayar dan SPT dilaporkan sebelum 8 Oktober 2026, yang berlaku Lampiran A huruf f: bayar 10% atau 25% dari sanksi setelah STP terbit. Jika salah satunya sebelum dan yang lain sesudah 8 Oktober 2026, konfirmasikan ke Kring Pajak 1500200 atau KPP.',NOTE_BARU]
+    notes:['Jika pajak dilunasi dan SPT dilaporkan sebelum 8 Oktober 2026, yang berlaku Lampiran A huruf f: bayar 10% atau 25% dari sanksi setelah STP terbit. Jika salah satunya sebelum dan yang lain sesudah 8 Oktober 2026, konfirmasikan ke Kring Pajak 1500200 atau KPP.',NOTE_BARU]
   },
   b2d:{
     tahap:'t2', name:'Pengawasan: STP Pasal 14 ayat (3)', ref:'Lampiran A · Diktum KESATU huruf f', mode:'rel', kind:'pokok', docName:'STP', verb:'pokok pajak dilunasi',
@@ -1003,7 +1003,7 @@ const OUT = {
   b2e:{
     tahap:'t2', name:'Pengawasan: STP, bayar sebagian sanksi', ref:'Lampiran A · Diktum KESATU huruf f', mode:'rel', kind:'sebagian', docName:'STP', verb:'sebagian sanksi dibayar',
     terbitWin:TW, kondisi:K_F,
-    syarat:['Denda Pasal 7 dan bunga Pasal 8: Surat Pemberitahuan dan/atau pembetulan Surat Pemberitahuan disampaikan sebelum tanggal 8 Oktober 2026.','Bunga Pasal 9: pajak dibayar dan SPT dilaporkan sebelum tanggal 8 Oktober 2026.','Membayar sebagian sanksi administratif.'],
+    syarat:['Denda Pasal 7 dan bunga Pasal 8: Surat Pemberitahuan dan/atau pembetulan Surat Pemberitahuan disampaikan sebelum tanggal 8 Oktober 2026.','Bunga Pasal 9: pajak dilunasi dan SPT dilaporkan sebelum tanggal 8 Oktober 2026.','Membayar sebagian sanksi administratif.'],
     scope:[['f','p7'],['f','p8'],['f','p9']],
     tiers:REL9075(L90_BAYAR,{abs:[START,Y26]}),
     notes:['Contoh kasus lampiran: SPT disampaikan 30 Agt 2026 dan STP terbit 12 Okt 2026. Bayar 10% pada 12 Nov atau 12 Des 2026 mendapat 90%. Bayar 25% pada 1 Jan atau 30 Jun 2027 mendapat 75%.',NOTE_P9,NOTE_REL]
@@ -1132,6 +1132,7 @@ const WHY = {
   lain:'Sanksi ini tidak ada di tabel Lampiran C untuk SKP atau STP yang terbit sebelum 8 Oktober 2026, misalnya sanksi Pasal 14 ayat (3) UU KUP. Untuk SKP atas harta PPS yang terbit sebelum 8 Oktober 2026, sanksinya berdasarkan Pasal 13 ayat (2) atau Pasal 15 ayat (2), jadi pilih sanksi itu di kelompok SKP. '+SYARAT_KECUALI,
   kbSKP:'Sanksi dalam SKP hanya dapat dimohonkan pengurangan jika SKP tidak diajukan keberatan, atau keberatannya dicabut dan disetujui DJP, atau tidak dipertimbangkan (Pasal 23 ayat (2) PMK 118/2024 s.t.d.d. PMK 71/2026). Contoh kasus lampiran KEP juga menyebut sanksi Pasal 13 ayat (2) dalam SKPKB yang diajukan keberatan tidak dapat dimohonkan.',
   nonkb:'Pengurangan denda telat lapor dalam kebijakan ini hanya untuk SPT berstatus Kurang Bayar (Diktum KESATU huruf a KEP-239/PJ/2026). SPT Nihil atau Lebih Bayar tidak termasuk.',
+  p8lunas:'Tarif 100%, 50%, atau 25% untuk bunga pembetulan mensyaratkan pembetulan SPT disampaikan dan kurang bayarnya dibayar atau disetor dalam periode 8 Oktober 2026 sampai dengan 30 Juni 2027 (Diktum KESATU huruf b KEP-239/PJ/2026). Tarif 90% atau 75% mensyaratkan pembetulannya sudah disampaikan sebelum 8 Oktober 2026 (Lampiran A huruf f). Jika kurang bayar sudah lunas sebelum 8 Oktober 2026 tetapi pembetulannya baru disampaikan pada atau setelah tanggal itu, kedua syarat tersebut tidak terpenuhi.',
   p9lain:'Kondisi ini di luar pilihan yang tersedia. Konfirmasi kembali ke Kring Pajak 1500200 atau KPP tempat Wajib Pajak terdaftar.',
   pbbKb:'Pada tabel Lampiran C, syarat untuk keberatan hanya menyebut pelunasan utang pajak atas "surat ketetapan pajak", sedangkan SKP PBB hanya disebut untuk yang tidak diajukan keberatan. Contoh kasus lampiran KEP (huruf E angka 3 huruf b, contoh 3) juga menyatakan: jika SKP PBB diajukan keberatan, STP denda Pasal 11 ayat (3) UU PBB diterbitkan berdasarkan keputusan keberatan dan Wajib Pajak tidak dapat menyampaikan permohonan pengurangan denda tersebut.',
   p19tl:'Untuk STP yang terbit sebelum 8 Oktober 2026 dan tidak diajukan keberatan, tarif 100%, 50%, dan 25% (pelunasan pokok) hanya untuk Pasal 19 ayat (1) dan denda PBB Pasal 11 ayat (3). Bunga Pasal 19 ayat (2) dan (3) mendapat 90% atau 75% hanya jika pokok pajak sudah dilunasi sebelum 8 Oktober 2026.'
@@ -1139,6 +1140,7 @@ const WHY = {
 const WHY_FIX = {
   kbSKP:'Jika keberatannya sudah dicabut dan disetujui DJP, atau tidak dipertimbangkan, ubah jawaban keberatan untuk melihat tarifnya.',
   nonkb:'Jika SPT-nya ternyata Kurang Bayar, ubah jawaban status SPT untuk melihat tarifnya.',
+  p8lunas:'Jika ternyata masih ada sisa kurang bayar yang dilunasi pada atau setelah 8 Oktober 2026, ubah jawaban untuk melihat tarifnya.',
   p19tl:'Jika pokok pajak ternyata sudah lunas sebelum 8 Oktober 2026, ubah jawaban pelunasan.'
 };
 
@@ -1170,10 +1172,11 @@ function route(a){
       if(s==='p7'){ if(!a.kb7) return {q:'kb7'}; if(a.kb7==='tidak') return {out:'tt',why:'nonkb'}; }
       return {out:'b1a'};
     case 'spt':
-      if(s==='p9'){
+      if(s==='p8' || s==='p9'){
         if(!a.lapor) return {q:'lapor'};
-        if(a.lapor==='lain') return {out:'tt',why:'p9lain'};
-        return a.lapor==='sebelum' ? {out:'b2e'} : {out:'b2c'};
+        if(s==='p8' && a.lapor==='lunas') return {out:'tt',why:'p8lunas'};
+        if(s==='p9' && a.lapor==='lain') return {out:'tt',why:'p9lain'};
+        return a.lapor==='sebelum' ? {out:'b2e'} : {out:sptOut[s]};
       }
       if(s==='p7'){ if(!a.kb7) return {q:'kb7'}; if(a.kb7==='tidak') return {out:'tt',why:'nonkb'}; }
       return {out:sptOut[s]};
@@ -1186,6 +1189,7 @@ function route(a){
       if(s==='p19_2'||s==='p19_3') return {out:'b2i'};
       if(!a.lapor) return {q:'lapor'};
       if(s==='p9' && a.lapor==='lain') return {out:'tt',why:'p9lain'};
+      if(s==='p8' && a.lapor==='lunas') return {out:'tt',why:'p8lunas'};
       if(a.lapor==='nihil') return {out:'tt',why:'nonkb'};
       return a.lapor==='sebelum' ? {out:'b2e'} : {out:sptOut[s]};
     case 'periksa':
@@ -1390,7 +1394,7 @@ const SURAT = (function(){
     const L = lower ? ['nama','NPWP','jabatan','alamat','nomor telepon','bertindak selaku'] : ['Nama','NPWP','Jabatan','Alamat','Nomor Telepon','Bertindak selaku'];
     const box = on => ({t:on?'☒':'☐', sym:1});
     const chk = [box(d.sel==='Wajib Pajak'),{t:' Wajib Pajak   '},box(d.sel==='Wakil'),{t:' Wakil   '},box(d.sel==='Kuasa'),{t:' Kuasa'}];
-    const out = [{k:'kv', lw:2300, rows:[[L[0],D(f.nama)],[L[1],D(f.npwp)],[L[2],isi(f.jabatan)||'-'],[L[3],D(f.alamat)],[L[4],D(f.telp)],[L[5],chk]]}];
+    const out = [{k:'kv', lw:2300, rows:[[L[0],D(f.nama)],[L[1],D(f.npwp)],[L[2],(f.jenisWp==='OP' && !d.wakil ? '' : isi(f.jabatan))||'-'],[L[3],D(f.alamat)],[L[4],D(f.telp)],[L[5],chk]]}];
     if(d.wakil){
       out.push(P('dari Wajib Pajak',{ind:2300, before:80}));
       out.push({k:'kv', ind:2300, lw:1100, rows:[[lower?'nama':'Nama',D(f.wpNama)],['NPWP',D(f.wpNpwp)],[lower?'alamat':'Alamat',D(f.wpAlamat)]]});
@@ -1632,7 +1636,7 @@ const IMG = {
   const view = document.getElementById('view');
   const st = {multi:false, msel:[], queue:[], rekap:[], pvi:0, batch:[], bi:-1, bmsg:'', tab:'qa', a:{}, nom:'10.000.000', err:'', keepT:'', keepB:'', f:null, fx:true, doc:'permohonan', dlmsg:'', fromRes:'', ajN:'', ajT:100};
   const ORDER = ['waktu','objek','sanksi','spt7','kb7','lapor','keberatan','lunas','bayar','tglT','tglB'];
-  const KLABEL = {waktu:'Terbit',objek:'Surat',sanksi:'Sanksi',spt7:'SPT',kb7:'Status SPT',lapor:'SPT disampaikan',keberatan:'Keberatan',lunas:'Pelunasan',bayar:'Periode',tglT:'Tanggal terbit',tglB:'Tanggal bayar'};
+  const KLABEL = {waktu:'Terbit',objek:'Surat',sanksi:'Sanksi',spt7:'SPT dilaporkan',kb7:'Status SPT',lapor:'SPT dilaporkan',keberatan:'Keberatan',lunas:'Pelunasan',bayar:'Periode',tglT:'Tanggal terbit',tglB:'Tanggal bayar'};
   const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
   const arr = x => Array.isArray(x) ? x : [x];
   const fn = (x,a) => typeof x==='function' ? x(a) : x;
@@ -1668,9 +1672,9 @@ const IMG = {
   const jmlText = pct => pct===100 ? 'Rp 0' : (st.nomSet && nomVal() ? rp(nomVal()*(100-pct)/100) : (100-pct)+'% dari sanksi yang belum dibayar');
   const kbWarn = id => {
     const m = {b2a:'SPT berstatus Kurang Bayar. SPT Nihil atau Lebih Bayar tidak termasuk.',
-      b2b:'Hasil pembetulan Kurang Bayar dan kekurangan pajaknya dibayar mulai 8 Okt 2026.',
-      b2c:'Pajak dibayar dan SPT dilaporkan mulai 8 Okt 2026.',
-      b1a:st.a.sanksi==='p7'?'SPT berstatus Kurang Bayar. SPT Nihil atau Lebih Bayar tidak termasuk.':st.a.sanksi==='p9'?'Pajak dibayar dan SPT dilaporkan mulai 8 Okt 2026.':''}[id];
+      b2b:'Hasil pembetulan Kurang Bayar dan dilunasi mulai 8 Okt 2026.',
+      b2c:'Pajak dilunasi dan SPT dilaporkan mulai 8 Okt 2026.',
+      b1a:st.a.sanksi==='p7'?'SPT berstatus Kurang Bayar. SPT Nihil atau Lebih Bayar tidak termasuk.':st.a.sanksi==='p9'?'Pajak dilunasi dan SPT dilaporkan mulai 8 Okt 2026.':''}[id];
     return m ? '<p class="kbwarn">⚠ Syarat: '+m+'</p>' : '';
   };
   function docItems(o,r){
@@ -1775,18 +1779,18 @@ const IMG = {
           'Jika SPT atau pembetulannya sudah disampaikan sebelum 8 Oktober 2026, tarifnya ditentukan setelah STP terbit. Kembali dan pilih "Pada atau setelah 8 Oktober 2026", lalu "STP dari pengawasan".'
         ])};
     }
-    if(id==='spt7') return {h:'Kapan SPT yang didenda ini dilaporkan dan apakah ada kurang bayarnya?', hint:'STP denda telat lapor bisa terbit sebelum SPT dilaporkan. Pilih sesuai kondisi SPT tersebut.',
+    if(id==='spt7') return {h:'Kapan SPT yang didenda ini dilaporkan, dan apa statusnya?', hint:'Lihat tanggal SPT dilaporkan, lalu status SPT-nya: Kurang Bayar, Nihil, atau Lebih Bayar.',
       opts:[
-        {v:'kb',t:'Belum dilaporkan sebelum 8 Oktober 2026 dan ada kurang bayar',d:'Tarif mengikuti tanggal SPT dilaporkan: 8 Okt–31 Des 2026 dapat 100%, Jan–Mar 2027 dapat 50%, Apr–Jun 2027 dapat 25%. Sanksi di STP tidak perlu dibayar.',s:'Lampiran A · Diktum KESATU huruf a'},
-        {v:'lain',t:'Sudah dilaporkan sebelum 8 Oktober 2026',d:'Termasuk SPT Kurang Bayar. Bayar 10% dari sanksi untuk tarif 90%, atau 25% untuk tarif 75%.',s:'Lampiran C · Diktum KESATU huruf e'},
-        {v:'nihil',t:'SPT-nya Nihil atau Lebih Bayar',d:'Sudah atau belum dilaporkan. Tetap dapat dikurangi karena STP-nya terbit sebelum 8 Oktober 2026: bayar 10% dari sanksi untuk tarif 90%, atau 25% untuk tarif 75%.',s:'Lampiran C · Diktum KESATU huruf e'}
+        {v:'lain',t:'Dilaporkan sebelum 8 Oktober 2026',d:'Berlaku untuk semua status SPT: Kurang Bayar, Nihil, atau Lebih Bayar. Bayar 10% dari sanksi untuk tarif 90%, atau 25% untuk tarif 75%.',s:'Lampiran C · Diktum KESATU huruf e'},
+        {v:'kb',t:'Dilaporkan pada atau setelah 8 Oktober 2026 dan SPT-nya Kurang Bayar',d:'<b>Termasuk SPT yang belum dilaporkan sampai sekarang.</b> Tarif mengikuti tanggal SPT dilaporkan: 8 Okt–31 Des 2026 dapat 100%, Jan–Mar 2027 dapat 50%, Apr–Jun 2027 dapat 25%. Sanksi di STP tidak perlu dibayar.',s:'Lampiran A · Diktum KESATU huruf a'},
+        {v:'nihil',t:'Dilaporkan pada atau setelah 8 Oktober 2026 dan SPT-nya Nihil atau Lebih Bayar',d:'<b>Termasuk SPT yang belum dilaporkan sampai sekarang.</b> Bayar 10% dari sanksi untuk tarif 90%, atau 25% untuk tarif 75%.',s:'Lampiran C · Diktum KESATU huruf e'}
       ]};
     if(id==='lapor' && a.sanksi==='p9'){
       const blm = a.waktu==='belum';
-      return {h:'Kapan pajaknya dibayar dan SPT-nya dilaporkan?', hint:'Untuk bunga Pasal 9, tanggal pembayaran pajak dan tanggal pelaporan SPT sama-sama menentukan.',
+      return {h:'Kapan pajaknya dilunasi dan SPT-nya dilaporkan?', hint:'Untuk bunga Pasal 9, tanggal pelunasan pajak dan tanggal pelaporan SPT sama-sama menentukan.',
         opts:[
           {v:'sebelum',t:'Keduanya sebelum 8 Oktober 2026',d:blm?'Setelah STP bunga terbit, bayar 10% atau 25% dari sanksinya.':'Bayar 10% atau 25% dari sanksi dalam STP.',s:'Lampiran A huruf f · tarif 90% atau 75%'},
-          {v:'sesudah',t:'Keduanya pada atau setelah 8 Oktober 2026'+(blm?', atau belum dilakukan':''),d:'Tarif mengikuti tanggal SPT dilaporkan.',s:'Lampiran A huruf c · tarif 100%, 50%, atau 25%'},
+          {v:'sesudah',t:'Keduanya pada atau setelah 8 Oktober 2026',d:'<b>Termasuk yang belum dilunasi atau belum dilaporkan sampai sekarang.</b> Tarif mengikuti tanggal SPT dilaporkan.',s:'Lampiran A huruf c · tarif 100%, 50%, atau 25%'},
           {v:'lain',t:'Di luar pilihan di atas',d:'Konfirmasi kembali ke Kring Pajak 1500200 atau KPP tempat Wajib Pajak terdaftar.'}
         ]};
     }
@@ -1797,11 +1801,17 @@ const IMG = {
       ]};
     if(id==='lapor'){
       const p7 = a.sanksi==='p7';
-      return {h:'Kapan '+(p7?'SPT':'pembetulan SPT')+' yang menjadi dasar STP ini disampaikan?', hint:'Lampiran A KEP-239 membedakan tarif berdasarkan tanggal penyampaian SPT atau pembetulannya.'+(p7?' Untuk penyampaian mulai 8 Oktober 2026, SPT-nya harus berstatus Kurang Bayar.':''),
-        opts:[
-          {v:'sebelum',t:'Sebelum 8 Oktober 2026',s:'Lampiran A huruf f · bayar 10% atau 25% dari sanksi'},
-          {v:'sesudah',t:p7?'Pada atau setelah 8 Oktober 2026 dan SPT-nya Kurang Bayar':'Pada atau setelah 8 Oktober 2026, hasil pembetulan Kurang Bayar',d:'Termasuk jika '+(p7?'SPT':'pembetulan')+' baru akan disampaikan setelah STP terbit.',s:'Lampiran A huruf '+(p7?'a':'b')+' · tarif menurut periode penyampaian'}
-        ].concat(p7?[{v:'nihil',t:'Pada atau setelah 8 Oktober 2026, tetapi SPT-nya Nihil atau Lebih Bayar',s:'Tidak termasuk program'}]:[])};
+      return {h:p7?'Kapan SPT yang didenda ini dilaporkan, dan apa statusnya?':'Kapan pembetulan SPT dilaporkan dan kurang bayarnya dilunasi?',
+        hint:p7?'Lihat tanggal SPT dilaporkan, lalu status SPT-nya: Kurang Bayar, Nihil, atau Lebih Bayar.':'Untuk bunga pembetulan, tanggal pembetulan dilaporkan dan tanggal kurang bayarnya dilunasi sama-sama menentukan.',
+        opts:p7?[
+          {v:'sebelum',t:'Dilaporkan sebelum 8 Oktober 2026',d:'Berlaku untuk semua status SPT: Kurang Bayar, Nihil, atau Lebih Bayar. Bayar 10% dari sanksi untuk tarif 90%, atau 25% untuk tarif 75%.',s:'Lampiran A · Diktum KESATU huruf f'},
+          {v:'sesudah',t:'Dilaporkan pada atau setelah 8 Oktober 2026 dan SPT-nya Kurang Bayar',d:'<b>Termasuk SPT yang belum dilaporkan sampai sekarang.</b> Tarif mengikuti tanggal SPT dilaporkan: 8 Okt–31 Des 2026 dapat 100%, Jan–Mar 2027 dapat 50%, Apr–Jun 2027 dapat 25%.',s:'Lampiran A · Diktum KESATU huruf a'},
+          {v:'nihil',t:'Dilaporkan pada atau setelah 8 Oktober 2026 dan SPT-nya Nihil atau Lebih Bayar',d:'<b>Termasuk SPT yang belum dilaporkan sampai sekarang.</b> Tidak termasuk program, karena STP-nya terbit pada atau setelah 8 Oktober 2026.',s:'Tidak mendapat pengurangan'}
+        ]:[
+          {v:'sebelum',t:'Dilaporkan sebelum 8 Oktober 2026',d:(a.waktu==='belum'?'Setelah STP bunga terbit, bayar':'Bayar')+' 10% dari sanksi untuk tarif 90%, atau 25% untuk tarif 75%.',s:'Lampiran A · Diktum KESATU huruf f'},
+          {v:'sesudah',t:'Dilaporkan dan dilunasi pada atau setelah 8 Oktober 2026',d:'<b>Termasuk yang belum dilaporkan atau belum dilunasi sampai sekarang.</b> Jika sebagian sudah dibayar sebelum 8 Oktober 2026, tetap pilih ini asalkan sisanya dilunasi pada atau setelah tanggal itu. Tarif 100%, 50%, atau 25%.',s:'Lampiran A · Diktum KESATU huruf b'},
+          {v:'lunas',t:'Dilaporkan pada atau setelah 8 Oktober 2026, tetapi sudah lunas sebelumnya',d:'Tidak termasuk program. Berlaku juga jika dilunasi dengan deposit yang disetor sebelum 8 Oktober 2026.',s:'Tidak mendapat pengurangan'}
+        ]};
     }
     if(id==='keberatan'){
       if(sanksiCtxSKP(a)) return {h:'Apakah SKP ini diajukan keberatan?', hint:'Sanksi dalam SKP hanya dapat dimohonkan jika SKP tidak diajukan keberatan, atau keberatannya dicabut dan disetujui DJP, atau tidak dipertimbangkan (Pasal 23 ayat (2)).',
@@ -1850,7 +1860,7 @@ const IMG = {
     const d = qDef(k); const o = d && d.opts.find(x=>x.v===v); return o ? o.t : v;
   }
 
-  const klabel = k => k==='lapor' && st.a.sanksi==='p9' ? 'Bayar dan lapor' : KLABEL[k];
+  const klabel = k => k==='lapor' && st.a.sanksi==='p9' ? 'Lunas dan lapor' : k==='lapor' && st.a.sanksi==='p8' ? 'Lapor dan lunas' : KLABEL[k];
   function trailHTML(){
     const ob = objekOf(st.a);
     const rows = ORDER.filter(k=>st.a[k]).map(k=>{
@@ -2045,7 +2055,7 @@ const IMG = {
     const W = H(when);
     const s = [];
     if(k==='lapor') s.push(H('Sampaikan SPT yang Kurang Bayar')+' '+W+'. Tarifnya mengikuti tanggal penyampaian SPT.');
-    if(k==='betul') s.push('Bayar atau setor kekurangan pajaknya mulai 8 Oktober 2026, lalu '+H('sampaikan pembetulan SPT')+' '+W+'. Tarifnya mengikuti tanggal pembetulan.');
+    if(k==='betul') s.push('Lunasi kurang bayarnya mulai 8 Oktober 2026, lalu '+H('sampaikan pembetulan SPT')+' '+W+'. Tarifnya mengikuti tanggal pembetulan.');
     if(k==='setor') s.push('Bayar atau setor pajak yang terutang mulai 8 Oktober 2026, lalu '+H('sampaikan SPT')+' '+W+'. Tarifnya mengikuti tanggal penyampaian SPT.');
     if(k==='daftar') s.push(st.a.sanksi==='p9' ? 'Daftar NPWP atau ajukan pengukuhan PKP, bayar atau setor pajak yang terutang mulai 8 Oktober 2026, lalu '+H('sampaikan SPT lama')+', '+W+'. Tarifnya mengikuti periode yang lebih akhir antara tanggal terdaftar dan tanggal penyampaian SPT.' : 'Daftar NPWP atau ajukan pengukuhan PKP, lalu '+H('sampaikan SPT lama yang Kurang Bayar')+', '+W+'. Tarifnya mengikuti periode yang lebih akhir antara tanggal terdaftar dan tanggal penyampaian SPT.');
     if(k==='pokok') s.push(H('Lunasi pokok pajak')+' '+W+'.');
@@ -2103,7 +2113,7 @@ const IMG = {
     }
     if(r.out==='tt'){
       const fix = WHY_FIX[r.why] ? '<li>'+WHY_FIX[r.why]+'</li>' : '';
-      return '<section class="verdict" tabindex="-1"><div class="vhead"><p class="eyebrow">Hasil</p><h2>'+(r.why==='nonkb'?'Tidak termasuk program':'Tidak ada tarif untuk kombinasi ini')+'</h2></div>'+
+      return '<section class="verdict" tabindex="-1"><div class="vhead"><p class="eyebrow">Hasil</p><h2>'+(r.why==='nonkb'||r.why==='p8lunas'?'Tidak termasuk program':'Tidak ada tarif untuk kombinasi ini')+'</h2></div>'+
         '<div class="note"><p>'+WHY[r.why]+'</p></div>'+
         '<div class="sect"><h3>Yang bisa dilakukan</h3><ul class="rules">'+fix+
         '<li>Periksa lagi jawaban di atas. Tombol "Ubah" membuka pertanyaan itu kembali.</li>'+
@@ -2472,11 +2482,11 @@ const IMG = {
   function autoKal(f){ if(!f.sanksiTextEdit) f.sanksiText = kalimatSanksi(f); }
   const SANKSI_JENIS = {'STP':['p7','p8','p9','p14','p14_3','p19_1','p19_2','p19_3'], 'SKPKB':['p13_2','p13_3','p17c','p17d','pps'], 'SKPKBT':['p15_2','pps'], 'SKP PBB':['pbb10'], 'STP PBB':['pbb11']};
   function blankForm(){
-    return {nomorSurat:'',kota:'',tglSurat:todayISO(),kpp:'',selaku:'Wajib Pajak',nama:'',npwp:'',jabatan:'',alamat:'',telp:'',wpNama:'',wpNpwp:'',wpAlamat:'',
+    return {nomorSurat:'',kota:'',tglSurat:todayISO(),kpp:'',jenisWp:'OP',selaku:'Wajib Pajak',nama:'',npwp:'',jabatan:'',alamat:'',telp:'',wpNama:'',wpNpwp:'',wpAlamat:'',
       jenisSurat:'STP',nomorKetetapan:'',tglKetetapan:'',jenisPajak:'',masa:'',nop:'',nopAlamat:'',pbbTerutang:'',jpSel:'',masaSel:'',masaThn:'',sanksiKey:'',sanksiLbl:'',sanksiText:'',sanksiTextEdit:false,sanksi:'',tarif:100,sx:[],alasan:'',lamp:lampDefault(),lampX:[]};
   }
   function exampleForm(){
-    const f = Object.assign(blankForm(), {nomorSurat:'001/PSA/XI/2026', kota:'Bandung', kpp:'Pratama Bandung Bojonagara', selaku:'Wakil',
+    const f = Object.assign(blankForm(), {nomorSurat:'001/PSA/XI/2026', kota:'Bandung', kpp:'Pratama Bandung Bojonagara', jenisWp:'Badan', selaku:'Wakil',
       nama:'Budi Santoso', npwp:'1234567890123456', jabatan:'Direktur', alamat:'Jl. Contoh No. 1, Bandung', telp:'0812-0000-0000',
       wpNama:'PT Contoh Sejahtera', wpNpwp:'0987654321098765', wpAlamat:'Jl. Contoh No. 1, Bandung',
       nomorKetetapan:'00012/107/26/423/26', tglKetetapan:'2026-10-12', jpSel:'PPh Badan', jenisPajak:'PPh Badan', masaSel:'th', masaThn:'2025', masa:'2025',
@@ -2662,12 +2672,16 @@ const IMG = {
       '<div class="row"><button class="btn ghost" data-clear="1">Kosongkan semua isian</button></div></section>';
 
     /* A. Identitas: dipakai untuk semua surat */
+    const badan = f.jenisWp==='Badan', who = d.wakil ? ' '+d.sel : '';
+    const segF = (k, label, opts) => '<div class="field wide2"><span class="flab" id="l_'+k+'">'+label+'</span><div class="seg" role="group" aria-labelledby="l_'+k+'">'+
+      opts.map((x,i)=>'<button type="button" id="s_'+k+i+'" data-seg="'+k+'" data-v="'+x[0]+'" aria-pressed="'+(f[k]===x[0])+'">'+x[1]+'</button>').join('')+'</div></div>';
     const g1 = grp('1','Penanda tangan','<div class="fields">'+
-      fld('selaku','Bertindak selaku',{sel:[['Wajib Pajak','Wajib Pajak'],['Wakil','Wakil'],['Kuasa','Kuasa']]})+
-      fld('nama','Nama')+fld('npwp','NPWP',{num:1,warn:npwpWarn(f.npwp)})+
-      fld('jabatan','Jabatan',{help:'Kosongkan untuk Wajib Pajak orang pribadi.'})+
-      fld('alamat','Alamat')+fld('telp','Nomor telepon',{type:'tel'})+'</div>'+
-      (d.wakil ? '<p class="eyebrow">Data Wajib Pajak yang diwakili</p><div class="fields">'+fld('wpNama','Nama Wajib Pajak')+fld('wpNpwp','NPWP Wajib Pajak',{num:1,warn:npwpWarn(f.wpNpwp)})+fld('wpAlamat','Alamat Wajib Pajak')+'</div>' : ''));
+      segF('jenisWp','Jenis Wajib Pajak',[['OP','Orang Pribadi'],['Badan','Badan']])+
+      segF('selaku','Bertindak selaku',SELAKU[f.jenisWp].map(x=>[x,x]))+
+      fld('nama','Nama'+who)+fld('npwp','NPWP'+who,{num:1,warn:npwpWarn(f.npwp)})+
+      (d.wakil ? fld('jabatan','Jabatan'+who,{help:badan ? (d.sel==='Wakil'?'Misalnya Direktur.':'Kosongkan jika tidak ada.') : 'Kosongkan jika tidak ada.'}) : '')+
+      fld('alamat','Alamat'+who)+fld('telp','Nomor telepon'+who,{type:'tel'})+'</div>'+
+      (d.wakil ? '<p class="eyebrow">Data Wajib Pajak '+(badan?'Badan':'Orang Pribadi')+' yang diwakili</p><div class="fields">'+fld('wpNama',badan?'Nama Badan':'Nama Wajib Pajak')+fld('wpNpwp',badan?'NPWP Badan':'NPWP Wajib Pajak',{num:1,warn:npwpWarn(f.wpNpwp)})+fld('wpAlamat',badan?'Alamat Badan':'Alamat Wajib Pajak')+'</div>' : ''));
     const g2 = grp('2','Surat permohonan','<div class="fields">'+
       fld('kpp','KPP tujuan',{ph:'misalnya Pratama Bandung Bojonagara',help:'Ditulis setelah "Melalui Kantor Pelayanan Pajak". Lihat nomor 1 di '+bacaLink('tab Baca surat')+'.'})+
       fld('kota','Kota')+fld('tglSurat','Tanggal surat',{type:'date'})+'</div>');
@@ -2812,10 +2826,24 @@ const IMG = {
     if(IDENT.indexOf(k)>=0) dropExample();
     updatePreview();
   }
+  /* Pilihan penanda tangan mengikuti jenis Wajib Pajak. Pilihan pertama = bawaan. */
+  const SELAKU = {OP:['Wajib Pajak','Kuasa'], Badan:['Wakil','Kuasa']};
+  const CONTOH_WP = {Badan:{wpNama:'PT Contoh Sejahtera', jpSel:'PPh Badan', jenisPajak:'PPh Badan'}, OP:{wpNama:'Siti Contoh', jpSel:'PPh Orang Pribadi', jenisPajak:'PPh Orang Pribadi'}};
+  function setSeg(k, v){
+    const f = st.f;
+    if(f[k]===v) return;
+    if(k==='jenisWp'){
+      const a = CONTOH_WP[f.jenisWp], b = CONTOH_WP[v];
+      Object.keys(b).forEach(x=>{ if((st.fx || x==='wpNama') && f[x]===a[x]) f[x] = b[x]; });
+      f.selaku = SELAKU[v][0];
+    }
+    f[k] = v;
+    /* Surat Kuasa Khusus ikut dicentang bila Kuasa, juga pada surat yang sudah ada di daftar. */
+    [f].concat(st.batch).forEach(x=>{ if(x.lamp && x.lamp.kuasa) x.lamp.kuasa.on = f.selaku==='Kuasa'; });
+  }
   function formChange(t){
     const k = t.dataset.f;
     st.f[k] = k==='tarif' ? Number(t.value) : t.value;
-    if(k==='selaku'){ st.f.lamp.kuasa.on = t.value==='Kuasa'; dropExample(); }
     if(k==='sanksiKey'){ if(t.value!=='tulis') st.f.sanksiLbl = ''; autoKal(st.f); }
     if(k==='jpSel'){ st.f.jenisPajak = t.value==='lain' ? '' : t.value; }
     if(k==='masaSel' || k==='masaThn'){ if(k==='masaSel' && t.value==='lain') st.f.masa = ''; syncMasa(st.f); }
@@ -2962,6 +2990,7 @@ const IMG = {
     if(t.dataset.mkletter){ fillFromResult(); goTab('surat', true); return; }
     if(t.dataset.fill){ fillFromResult(); rerender(); return; }
     if(t.dataset.filladd){ addFromResult(); rerender(); return; }
+    if(t.dataset.seg){ setSeg(t.dataset.seg, t.dataset.v); rerender(t.id); return; }
     if(t.dataset.clear){ st.f = blankForm(); st.fx = false; st.fromRes = ''; st.dlmsg = ''; st.smsg = ''; st.bi = -1; rerender(); return; }
     if(t.dataset.doc){ st.doc = t.dataset.doc; document.querySelectorAll('[data-doc]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.doc===st.doc)); updatePreview(); return; }
     if(t.dataset.dl){ unduh(); return; }
