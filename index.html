@@ -757,6 +757,10 @@ button.ver:hover{filter:brightness(.97);box-shadow:0 0 0 2px var(--coral-soft)}
 .vlhead p{font:700 15px/1.3 var(--font-head);color:var(--accent)}
 .vlx{appearance:none;border:0;background:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:2px 6px;border-radius:6px}
 .vlx:hover{background:var(--accent-soft)}
+.pick .batas{list-style:none;padding:0;margin:8px 0 10px;display:grid;gap:6px}
+.batas li{display:grid;grid-template-columns:3.4em 1fr;gap:8px;align-items:baseline}
+.batas .bp{font-weight:700}
+.batas li.off{opacity:.6}
 .vll{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .vll>li{border-top:1px dashed var(--line);padding-top:8px}
 .vll>li:first-child{border-top:0;padding-top:0}
@@ -804,8 +808,8 @@ mark.hi{background:var(--coral-soft);box-shadow:inset 0 -2px 0 var(--coral)}
   <header class="top">
     <div class="tophead">
     <p class="eyebrow">KEP-239/PJ/2026 · PMK 118/2024 s.t.d.d. PMK 71/2026</p>
-    <h1>Pemandu Pengurangan Sanksi <button class="ver" data-vlog="1" aria-expanded="false" aria-controls="vlog" title="Lihat catatan versi">Versi 2.6 <span aria-hidden="true">ⓘ</span></button></h1>
-    <div class="vlog" id="vlog" role="dialog" aria-label="Catatan versi" hidden><div class="vlhead"><p>Catatan versi</p><button class="vlx" data-vlogx="1" aria-label="Tutup">&times;</button></div><ol class="vll"><li><p class="vlh"><b>Versi 2.6</b><span>22 Des 2026</span></p><ul><li>Bunga pembetulan SPT: ditanyakan juga kapan kurang bayarnya dilunasi.</li><li>Bunga telat bayar: istilah "dibayar" menjadi "dilunasi".</li></ul></li><li><p class="vlh"><b>Versi 2.5</b><span>22 Des 2026</span></p><ul><li>Pilihan tanggal lapor dan status SPT untuk denda telat lapor lebih jelas.</li><li>Buat surat: pilih Orang Pribadi atau Badan, lalu penanda tangannya.</li></ul></li><li><p class="vlh"><b>Versi 2.4</b><span>12 Des 2026</span></p><ul><li>Pilih beberapa sanksi dalam satu STP, lalu buat suratnya sekaligus.</li><li>Panduan Cara menggunakan lebih ringkas.</li><li>Tombol Ulang mengambang di Tanya jawab.</li></ul></li><li><p class="vlh"><b>Versi 2.3</b><span>11 Des 2026</span></p><ul><li>Nomor surat permohonan pindah ke bagian 3.</li><li>Peringatan NPWP dan tanggal surat.</li></ul></li><li><p class="vlh"><b>Versi 2.2</b><span>11 Des 2026</span></p><ul><li>Buat surat: satu SKP/STP bisa berisi beberapa sanksi.</li><li>Tanggal ditulis dd/mm/yyyy.</li></ul></li><li><p class="vlh"><b>Versi 2.1</b><span>11 Des 2026</span></p><ul><li>Formulir Kirim pesan di tab Hubungi saya.</li></ul></li><li><p class="vlh"><b>Versi 2.0</b><span>9 Des 2026</span></p><ul><li>Tampilan baru bernuansa taxyapper.</li><li>Daftar surat: unduh banyak surat sekaligus.</li><li>Pratinjau 3 halaman surat.</li><li>Tab Cara menggunakan dan Hubungi saya.</li></ul></li></ol></div>
+    <h1>Pemandu Pengurangan Sanksi <button class="ver" data-vlog="1" aria-expanded="false" aria-controls="vlog" title="Lihat catatan versi">Versi 2.7 <span aria-hidden="true">ⓘ</span></button></h1>
+    <div class="vlog" id="vlog" role="dialog" aria-label="Catatan versi" hidden><div class="vlhead"><p>Catatan versi</p><button class="vlx" data-vlogx="1" aria-label="Tutup">&times;</button></div><ol class="vll"><li><p class="vlh"><b>Versi 2.7</b><span>29 Des 2026</span></p><ul><li>Tanggal bayar boleh dikosongkan. Cukup isi tanggal terbit, batas bayar setiap tarif langsung muncul.</li></ul></li><li><p class="vlh"><b>Versi 2.6</b><span>22 Des 2026</span></p><ul><li>Bunga pembetulan SPT: ditanyakan juga kapan kurang bayarnya dilunasi.</li><li>Bunga telat bayar: istilah "dibayar" menjadi "dilunasi".</li></ul></li><li><p class="vlh"><b>Versi 2.5</b><span>22 Des 2026</span></p><ul><li>Pilihan tanggal lapor dan status SPT untuk denda telat lapor lebih jelas.</li><li>Buat surat: pilih Orang Pribadi atau Badan, lalu penanda tangannya.</li></ul></li><li><p class="vlh"><b>Versi 2.4</b><span>12 Des 2026</span></p><ul><li>Pilih beberapa sanksi dalam satu STP, lalu buat suratnya sekaligus.</li><li>Panduan Cara menggunakan lebih ringkas.</li><li>Tombol Ulang mengambang di Tanya jawab.</li></ul></li><li><p class="vlh"><b>Versi 2.3</b><span>11 Des 2026</span></p><ul><li>Nomor surat permohonan pindah ke bagian 3.</li><li>Peringatan NPWP dan tanggal surat.</li></ul></li><li><p class="vlh"><b>Versi 2.2</b><span>11 Des 2026</span></p><ul><li>Buat surat: satu SKP/STP bisa berisi beberapa sanksi.</li><li>Tanggal ditulis dd/mm/yyyy.</li></ul></li><li><p class="vlh"><b>Versi 2.1</b><span>11 Des 2026</span></p><ul><li>Formulir Kirim pesan di tab Hubungi saya.</li></ul></li><li><p class="vlh"><b>Versi 2.0</b><span>9 Des 2026</span></p><ul><li>Tampilan baru bernuansa taxyapper.</li><li>Daftar surat: unduh banyak surat sekaligus.</li><li>Pratinjau 3 halaman surat.</li><li>Tab Cara menggunakan dan Hubungi saya.</li></ul></li></ol></div>
     <p class="byline">by <a href="https://taxyapper.my.id" target="_blank" rel="noopener">taxyapper</a></p>
     <p class="lede">Jawab beberapa pertanyaan singkat: kapan surat terbit, suratnya apa, sanksinya apa, lalu kapan pajak atau sanksinya dibayar. Hasilnya tarif pengurangan menurut lampiran KEP-239/PJ/2026, langkah yang perlu dilakukan, dan batas waktunya.</p>
     </div>
@@ -1299,7 +1303,19 @@ function evalRel(o,Ts,Bs){
   return {s:'ok',i:i,line:line,range:range,extra:extra,sat:sat};
 }
 
-function resolve(a){
+/* Tanggal bayar boleh dikosongkan (a.tglB = BELUM). Tarif yang dipakai adalah tarif terbesar
+   yang batas bayarnya belum lewat pada hari ini, dihitung dari tanggal terbit saja. */
+const BELUM = 'belum';
+function evalPlan(o,Ts,today){
+  const cek = evalRel(o,Ts,Ts);
+  if(cek.s!=='ok') return cek;
+  const eff = effRanges(o,D(Ts));
+  const i = eff.findIndex(e=>e.r && e.r[1]>=today);
+  return {s:'ok',i:i,line:null,range:i>=0?eff[i].r:null,extra:[],eff:eff,plan:true};
+}
+function hariIni(){ const n=new Date(); return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()); }
+
+function resolve(a, today){
   const r = route(a);
   if(!r.out || r.out==='tt') return r;
   const o = OUT[r.out];
@@ -1310,12 +1326,12 @@ function resolve(a){
     return {out:r.out,tier:opt.i,opt:opt};
   }
   if(!a.tglT||!a.tglB) return {q:'tanggal',pre:r.out};
-  const ev = evalRel(o,a.tglT,a.tglB);
+  const ev = a.tglB===BELUM ? evalPlan(o,a.tglT,today==null?hariIni():today) : evalRel(o,a.tglT,a.tglB);
   if(ev.s!=='ok') return {q:'tanggal',pre:r.out,err:ev.msg};
   return {out:r.out,tier:ev.i,ev:ev};
 }
 
-if(typeof module!=='undefined') module.exports={SANKSI,OUT,OBJEK,OBJEK_BY_WAKTU,TAHAP,WHY,route,payOpts,resolve,evalRel,sanksiList,addM,D,rangeText,lineRange,objekOf};
+if(typeof module!=='undefined') module.exports={SANKSI,OUT,OBJEK,OBJEK_BY_WAKTU,TAHAP,WHY,route,payOpts,resolve,evalRel,evalPlan,BELUM,sanksiList,addM,D,rangeText,lineRange,objekOf};
 </script>
 
 <script id="surat">
@@ -1642,6 +1658,8 @@ const IMG = {
   const fn = (x,a) => typeof x==='function' ? x(a) : x;
   const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const pre = () => route(st.a).out;
+  const isiB = () => st.a.tglB===BELUM ? '' : (st.a.tglB||'');   // tanggal bayar yang benar-benar diisi
+  const belumB = () => st.a.tglB===BELUM;
   const now = new Date();
   const TODAY = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
   const daysTo = ts => Math.round((ts-TODAY)/DAY);
@@ -1856,6 +1874,7 @@ const IMG = {
     if(k==='waktu') return {sebelum:'Sebelum 8 Oktober 2026',sesudah:'Pada atau setelah 8 Oktober 2026',belum:'Belum ada SKP atau STP'}[v];
     if(k==='objek') return {t:OBJEK[v].t, s:TAHAP[OBJEK[v].tahap]+' · '+OBJEK[v].ref};
     if(k==='sanksi') return v==='lain' ? 'Tidak ada di daftar' : {t:SANKSI[v].t, s:SANKSI[v].p};
+    if(v===BELUM && k==='tglB') return 'Belum ditentukan';
     if(k==='tglT'||k==='tglB') return fdS(D(v));
     const d = qDef(k); const o = d && d.opts.find(x=>x.v===v); return o ? o.t : v;
   }
@@ -1954,7 +1973,7 @@ const IMG = {
   function multiNext(){
     pushRekap();
     const nx = st.queue.shift();
-    st.keepT = st.a.tglT||st.keepT||''; st.keepB = st.a.tglB||st.keepB||'';
+    st.keepT = st.a.tglT||st.keepT||''; st.keepB = belumB() ? '' : (st.a.tglB||st.keepB||'');
     clearFrom('sanksi'); st.a.sanksi = nx; st.nom = ''; st.nomSet = false;
   }
 
@@ -1974,17 +1993,17 @@ const IMG = {
   function tanggalHTML(r){
     const o = OUT[r.pre];
     const dateLabel = o.verb==='pokok pajak dilunasi' ? 'Tanggal pelunasan pokok pajak' : 'Tanggal pembayaran sebagian sanksi';
-    const vT = st.a.tglT||st.keepT||'', vB = st.a.tglB||st.keepB||'';
-    return '<section class="qcard" tabindex="-1"><h2>Kapan '+dn(o)+' terbit, dan kapan '+o.verb+'?</h2>'+
-      '<div class="datebox"><p class="dlead"><b>Isi kedua tanggal, walaupun masih perkiraan.</b> Dari kedua tanggal ini tarif Anda dihitung, lalu ditampilkan langkah yang perlu dilakukan, dokumen yang perlu disiapkan, dan cara mengajukan permohonan.</p>'+
+    const vT = st.a.tglT||st.keepT||'', vB = isiB()||st.keepB||'';
+    return '<section class="qcard" tabindex="-1"><h2>Kapan '+dn(o)+' terbit?</h2>'+
+      '<div class="datebox"><p class="dlead"><b>Cukup isi tanggal terbit, walaupun masih perkiraan.</b> Batas akhir '+(o.verb==='pokok pajak dilunasi'?'pelunasan pokok pajak':'pembayaran sebagian sanksi')+' untuk setiap tarif langsung ditampilkan. Isi juga tanggal bayar jika ingin memeriksa tarif pada tanggal tertentu.</p>'+
       '<div class="fields"><div class="field"><label for="tgT">Tanggal '+dn(o)+' terbit</label>'+tglInput('tgT',vT)+''+
         '<small class="fh"><span><b>Belum terbit?</b> Isi perkiraan tanggalnya.</span><span><b>Tidak memegang surat?</b> Cek jatuh temponya di Coretax, menu Pembayaran &gt; Pembuatan Kode Billing atas Tagihan Pajak. Tanggal terbit umumnya 1 bulan sebelum jatuh tempo.</span></small></div>'+
-      '<div class="field"><label for="tgB">'+dateLabel+'</label>'+tglInput('tgB',vB)+''+
-        '<small class="fh"><span><b>Belum membayar?</b> Isi tanggal rencana bayar.</span>'+
+      '<div class="field"><label for="tgB">'+dateLabel+' (opsional)</label>'+tglInput('tgB',vB)+''+
+        '<small class="fh"><span><b>Belum tahu kapan akan membayar?</b> Kosongkan saja.</span>'+
         (o.kind==='sebagian' ? '<span><b>Sudah pernah membayar sebagian sanksi?</b> Pembayaran sebelum 8 Oktober 2026 tidak dihitung. Persentasenya dihitung dari sisa sanksi yang belum dibayar, untuk tiap STP atau kohir.</span>' : '')+
         '</small></div></div>'+
       '<p class="errmsg" id="tgmsg">'+(r.err||st.err||'')+'</p>'+
-      '<div class="row"><button class="btn" data-hitung="1">Lihat tarif dan langkahnya</button></div></div>'+
+      '<div class="row"><button class="btn" data-hitung="1">Lihat tarif dan batas bayarnya</button></div></div>'+
       '<p class="eyebrow tiers-eb">Persyaratan menurut lampiran</p>'+tiersHTML(o,0,-1,null,null)+'</section>';
   }
 
@@ -2032,7 +2051,7 @@ const IMG = {
         }
       }
       return '<div class="tier'+(i===on?' on':'')+'"><div class="pc t'+t.pct+'">'+t.pct+'%<small>pengurangan</small></div>'+
-        '<div>'+(i===on?'<span class="tag">Sesuai jawaban</span>':'')+'<ul>'+lis+'</ul>'+foot+'</div>'+amt+'</div>';
+        '<div>'+(i===on?'<span class="tag">'+(o.mode==='rel'&&belumB()?'Tarif terbesar saat ini':'Sesuai jawaban')+'</span>':'')+'<ul>'+lis+'</ul>'+foot+'</div>'+amt+'</div>';
     }).join('')+'</div>';
   }
   /* Kalimat batas waktu untuk tarif terpilih, termasuk penjelasan jika ada dua ketentuan. */
@@ -2084,6 +2103,20 @@ const IMG = {
     return '';
   }
 
+  /* Tanggal bayar dikosongkan: batas akhir setiap tarif, dihitung dari tanggal terbit. */
+  function batasHTML(o,r){
+    const act = t => o.verb==='pokok pajak dilunasi' ? 'lunasi pokok pajak' : 'bayar '+(t.pct===90?'10%':'25%')+' sanksi';
+    let first = true;
+    const li = o.tiers.map((t,i)=>{
+      const e = r.ev.eff[i]; if(!e.r) return '';
+      const lewat = e.r[1]<TODAY;
+      const w = first ? 'paling lambat <b>'+fdS(e.r[1])+'</b>' : '<b>'+fdS(e.r[0])+'</b> s.d. <b>'+fdS(e.r[1])+'</b>';
+      first = false;
+      return '<li class="'+(i===r.tier?'on':lewat?'off':'')+'"><span class="bp">'+t.pct+'%</span><span>'+act(t)+' '+w+(lewat?' (sudah lewat)':i===r.tier?' ('+dueText(e.r[1])+')':'')+'</span></li>';
+    }).join('');
+    return '<ul class="batas" aria-label="Batas bayar setiap tarif">'+li+'</ul><button class="link" data-edit="tglB">Cek tarif untuk tanggal bayar tertentu</button>';
+  }
+
   /* Draf surat pernyataan, mengikuti contoh format lampiran F dan G KEP-239/PJ/2026. */
   function defaultDoc(){
     const ob = objekOf(st.a), s = st.a.sanksi;
@@ -2126,18 +2159,18 @@ const IMG = {
     const rel = o.mode==='rel';
     const T = rel ? D(st.a.tglT) : null;
     const ans = rel
-      ? 'Jawaban: '+dn(o)+' terbit '+fdS(T)+', '+(o.verb==='pokok pajak dilunasi'?'dilunasi ':'dibayar ')+fdS(D(st.a.tglB))+'.'
+      ? 'Jawaban: '+dn(o)+' terbit '+fdS(T)+(belumB() ? ', tanggal bayar belum ditentukan.' : ', '+(o.verb==='pokok pajak dilunasi'?'dilunasi ':'dibayar ')+fdS(D(st.a.tglB))+'.')
       : 'Jawaban: '+r.opt.t+'.';
     let pick;
     if(r.tier>=0){
       const t = o.tiers[r.tier];
       pick = '<div class="pick"><div class="tile t'+t.pct+'">'+t.pct+'%<small>pengurangan</small></div><div>'+
-        '<p class="pk1">Sanksi dikurangi '+t.pct+'%</p><p class="pk2">'+ans+'</p>'+
-        pickDue(o,r)+kbWarn(r.out)+'</div></div>';
+        '<p class="pk1">Sanksi '+(rel&&belumB()?'dapat ':'')+'dikurangi '+t.pct+'%</p><p class="pk2">'+ans+'</p>'+
+        (rel&&belumB() ? batasHTML(o,r) : pickDue(o,r))+kbWarn(r.out)+'</div></div>';
     } else {
       pick = '<div class="pick"><div class="tile t0">0%<small>pengurangan</small></div><div>'+
         '<p class="pk1">Tidak ada pengurangan</p><p class="pk2">'+ans+'</p>'+
-        '<ul><li>Tanggal atau periode ini tidak masuk baris mana pun pada tabel ini.</li></ul>'+kbWarn(r.out)+'</div></div>';
+        '<ul><li>'+(rel&&belumB()?'Batas bayar untuk semua tarif pada tabel ini sudah lewat.':'Tanggal atau periode ini tidak masuk baris mana pun pada tabel ini.')+'</li></ul>'+kbWarn(r.out)+'</div></div>';
     }
     let nowTip = '';
     if(rel){
@@ -2168,7 +2201,7 @@ const IMG = {
       [['j-hitung','Hitung'],['j-tarif','Tarif'],['j-syarat','Syarat'],['j-langkah','Langkah'],['j-dok','Dokumen'],['j-aju','Ajukan']].map(x=>'<button class="pill" data-jump="'+x[0]+'">'+x[1]+'</button>').join('')+'</nav>';
     const calcBox = '<div class="hitung" id="j-hitung"><p class="hh">Hitung nominal</p><div class="field"><label for="nom">Sisa sanksi per 8 Oktober 2026 (Rp)<em>contoh</em></label><input id="nom" inputmode="numeric" autocomplete="off" value="'+st.nom+'"><small class="fh">Jumlah sanksi di SKP atau STP. Jika sebagian sudah dibayar sebelum 8 Oktober 2026, isi sisanya saja.</small></div>'+
       '<p class="calcmsg" id="calcmsg"></p></div>';
-    const tarifBox = '<div class="sect" id="j-tarif"><h3>'+(rel?'Tarif dan syaratnya, dengan tanggal pasti':'Semua tarif pada baris ini')+'</h3><p class="hint">Tarif yang sesuai jawaban Anda diberi bingkai. Nominal di setiap tarif mengikuti isian Hitung nominal.</p><div id="tiers"></div></div>';
+    const tarifBox = '<div class="sect" id="j-tarif"><h3>'+(rel?'Tarif dan syaratnya, dengan tanggal pasti':'Semua tarif pada baris ini')+'</h3><p class="hint">'+(rel&&belumB()?'Tarif terbesar yang masih bisa dikejar diberi bingkai.':'Tarif yang sesuai jawaban Anda diberi bingkai.')+' Nominal di setiap tarif mengikuti isian Hitung nominal.</p><div id="tiers"></div></div>';
     const docAju = docsHTML(o,r).replace('<div class="sect gapt">','<div class="sect gapt" id="j-dok">')+ajukanHTML(o,r).replace('<div class="sect gapt">','<div class="sect gapt" id="j-aju">');
     const head = '<section class="verdict" tabindex="-1"><div class="vhead"><p class="eyebrow">Hasil · '+TAHAP[o.tahap]+' · '+s.p+'</p><h2>'+o.name+'</h2></div>'+
       '<div class="vtop">'+pick+calcBox+'</div>'+jumps+nowTip+p14Note+belumNote+tarifBox+keNote+'<div class="duo">'+cek.replace('<div class="sect">','<div class="sect" id="j-syarat">')+steps.replace('<div class="sect">','<div class="sect" id="j-langkah">')+'</div>'+
@@ -2196,7 +2229,7 @@ const IMG = {
     document.getElementById('calcmsg').innerHTML = msg;
     const cj = document.getElementById('ctxJml'); if(cj && r.tier>=0) cj.textContent = jmlText(pct);
     const rel = o.mode==='rel';
-    box.innerHTML = tiersHTML(o, nom, r.tier, rel?D(st.a.tglT):null, rel?D(st.a.tglB):null);
+    box.innerHTML = tiersHTML(o, nom, r.tier, rel?D(st.a.tglT):null, rel&&isiB()?D(isiB()):null);
   }
 
   /* Cara mengajukan: titik awal, alur umum untuk semua tarif, dan isian formulir Coretax. */
@@ -2280,7 +2313,7 @@ const IMG = {
     const s2 = '<section class="gsec" id="c-tanya"><h2>Tanya jawab</h2>'+steps([
         ['Tekan kotak pilihan untuk menjawab.','Pertanyaan berikutnya menyesuaikan jawaban Anda.'],
         ['Cocokkan pasal sanksi dengan yang tertulis di surat.',''],
-        ['Isi tanggal terbit dan tanggal bayar.','Boleh perkiraan. Format dd/mm/yyyy.'],
+        ['Isi tanggal terbit.','Boleh perkiraan. Tanggal bayar boleh dikosongkan, batas akhirnya langsung muncul.'],
         ['Tekan Lihat tarif dan langkahnya.','']
       ])+tip('Satu STP berisi beberapa sanksi? Tekan <b>Pilih lebih dari satu</b> di pertanyaan sanksi.')+tip('Salah pilih? Tekan <b>Ubah</b> di kotak Jawaban Anda, atau <b>↺ Ulang</b> untuk mulai dari awal.')+'</section>';
 
@@ -2510,7 +2543,7 @@ const IMG = {
     const pbb = /PBB/.test(f.jenisSurat);
     const kata = (t.pct===100?'penghapusan':'pengurangan')+(pbb?' denda administratif':' sanksi administratif');
     let kondisi = '';
-    if(o.mode==='rel' && st.a.tglB && D(st.a.tglB)<=TODAY){
+    if(o.mode==='rel' && isiB() && D(isiB())<=TODAY){
       kondisi = fn(o.kind, st.a)==='sebagian'
         ? 'Wajib Pajak telah membayar '+(t.pct===90?'10%':'25%')+' dari sanksi administratif tersebut pada tanggal '+SURAT.tglPanjang(st.a.tglB)+'.'
         : 'Pokok pajak dalam '+f.jenisSurat+' tersebut telah dilunasi pada tanggal '+SURAT.tglPanjang(st.a.tglB)+'.';
@@ -2911,11 +2944,12 @@ const IMG = {
       'Kondisi: '+o.kondisi.join('; '),
       'Syarat khusus: '+arr(o.syarat).join(' ')];
     ['spt7','lapor','keberatan','lunas'].forEach(k=>{ if(st.a[k]) L1.push(klabel(k)+': '+ansText(k,st.a[k])); });
-    if(rel) L1.push('Tanggal terbit: '+fdS(D(st.a.tglT)),'Tanggal bayar: '+fdS(D(st.a.tglB)));
+    if(rel) L1.push('Tanggal terbit: '+fdS(D(st.a.tglT)),'Tanggal bayar: '+(belumB()?'belum ditentukan':fdS(D(st.a.tglB))));
     else L1.push('Periode: '+r.opt.t);
-    L1.push('Pengurangan: '+pct);
+    L1.push('Pengurangan: '+pct+(rel && belumB() && r.tier>=0 ? ' (tarif terbesar yang masih bisa dikejar)' : ''));
     if(r.tier>=0) L1.push('Ketentuan: '+o.tiers[r.tier].lines.join(' / '));
-    if(rel && r.tier>=0 && r.ev.range) L1.push('Rentang bayar untuk tarif ini: '+fdS(r.ev.range[0])+' s.d. '+fdS(r.ev.range[1]));
+    if(rel && belumB()) o.tiers.forEach((t,i)=>{ const e = r.ev.eff[i].r; if(e) L1.push('Batas bayar tarif '+t.pct+'%: '+fdS(e[0])+' s.d. '+fdS(e[1])+(e[1]<TODAY?' (sudah lewat)':'')); });
+    else if(rel && r.tier>=0 && r.ev.range) L1.push('Rentang bayar untuk tarif ini: '+fdS(r.ev.range[0])+' s.d. '+fdS(r.ev.range[1]));
     if(st.a.waktu==='belum') L1.push('Penting: permohonan baru dapat diajukan setelah sanksinya terbit dalam STP.');
     else if(nanti(o)) L1.push('Penting: tanggal terbit masih perkiraan. Tarif pastinya mengikuti tanggal terbit '+nanti(o)+' yang sebenarnya dan permohonan baru dapat diajukan setelah '+nanti(o)+' terbit.');
     if(r.tier>=0) L1.push(/^pbb/.test(st.a.sanksi||'') ? 'Perhatian: permohonan pengurangan denda PBB hanya dapat diajukan satu kali (Pasal 24 ayat (2) PMK 118/2024 s.t.d.d. PMK 71/2026).' : 'Perhatian: permohonan paling banyak dua kali. Permohonan kedua paling lama 3 bulan sejak tanggal surat keputusan atas permohonan pertama dikirim (Pasal 24 ayat (1) dan (3) PMK 118/2024 s.t.d.d. PMK 71/2026).');
@@ -3048,11 +3082,11 @@ const IMG = {
     if(t.dataset.edit){
       const k = t.dataset.edit;
       if(k==='waktu' || k==='objek') resetMulti();
-      if(k==='tglT'){ st.keepT = st.a.tglT||''; st.keepB = st.a.tglB||''; }
+      if(k==='tglT'){ st.keepT = st.a.tglT||''; st.keepB = isiB(); }
       clearFrom(k); render(true); return;
     }
     if(t.dataset.setb){ st.a.tglB = t.dataset.setb; st.keepB = t.dataset.setb; render(true); return; }
-    if(t.dataset.lain){ pushRekap(); st.nom = ''; st.nomSet = false; st.keepT = st.a.tglT||''; st.keepB = st.a.tglB||''; clearFrom('sanksi'); render(true); const tr = view.querySelector('.qagrid'); if(tr) tr.scrollIntoView({block:'start'}); return; }
+    if(t.dataset.lain){ pushRekap(); st.nom = ''; st.nomSet = false; st.keepT = st.a.tglT||''; st.keepB = isiB(); clearFrom('sanksi'); render(true); const tr = view.querySelector('.qagrid'); if(tr) tr.scrollIntoView({block:'start'}); return; }
     if(t.dataset.ulang){
       if(!t.classList.contains('armed')){
         t.classList.add('armed'); t.innerHTML = 'Yakin? Ketuk lagi';
@@ -3069,12 +3103,13 @@ const IMG = {
       const tv = document.getElementById('tgT').value, bv = document.getElementById('tgB').value;
       const T = idISO(tv,true), B = idISO(bv,true);
       const msg = document.getElementById('tgmsg');
-      if(!tv.trim() || !bv.trim()){ msg.textContent = 'Isi kedua tanggal dulu.'; return; }
-      if(!T || !B){ msg.textContent = 'Tanggal belum benar. Tulis dengan format hari/bulan/tahun, misalnya 12/10/2026.'; return; }
+      if(!tv.trim()){ msg.textContent = 'Isi tanggal terbit dulu.'; return; }
+      const kosong = !bv.trim();
+      if(!T || (!kosong && !B)){ msg.textContent = 'Tanggal belum benar. Tulis dengan format hari/bulan/tahun, misalnya 12/10/2026.'; return; }
       const o = OUT[pre()];
-      const ev = evalRel(o,T,B);
+      const ev = kosong ? evalPlan(o,T,TODAY) : evalRel(o,T,B);
       if(ev.s!=='ok'){ msg.textContent = ev.msg.replace(o.docName, dn(o)); return; }
-      st.a.tglT = T; st.a.tglB = B; st.err=''; render(true); return;
+      st.a.tglT = T; st.a.tglB = kosong ? BELUM : B; if(kosong) st.keepB = ''; st.err=''; render(true); return;
     }
   });
   function annOn(li){
