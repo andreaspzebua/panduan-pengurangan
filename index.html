@@ -252,6 +252,18 @@ input[inputmode="numeric"]{font-family:var(--font-mono);font-variant-numeric:tab
 .scope,.help,.draft,.dasar{margin-top:2px;border-top:1px dashed var(--line);padding-top:10px}
 .help summary,.scope summary,.leaf summary,.draft summary,.dasar summary{cursor:pointer;font-weight:600;font-size:14px}
 .dasar .fold{padding-top:10px}
+.kenapa{border:1px solid var(--line-strong);background:var(--surface-2);border-radius:10px;padding:12px 14px;margin-bottom:16px;display:grid;gap:8px}
+.kutip{margin:0;padding:2px 0 2px 12px;border-left:3px solid var(--accent);display:grid;gap:4px;font-size:14px}
+.kutip p{display:flex;gap:6px}
+.kutip p>span:last-child{min-width:0}
+.kutip .lanj{padding-left:1.4em}
+.kutip .kl2{padding-left:1.4em}
+.bunyi{margin-top:6px}
+.dasar .bunyi summary{color:var(--accent);font-size:13.5px}
+.bunyi .fold{display:grid;gap:6px}
+.bunyi .bh{font-weight:700;font-size:13.5px;margin-top:8px}
+.bunyi .bh:first-child{margin-top:0}
+.link.knp{display:block;text-align:left}
 .scope ul{list-style:none;padding:8px 0 0;display:grid;gap:6px;font-size:14px}
 .scope li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px}
 .scope li i{font:500 12px var(--font-mono);font-style:normal;color:var(--muted)}
@@ -622,7 +634,7 @@ code{font:500 12.5px var(--font-mono);background:var(--surface-2);border:1px sol
 .hitung .hh{font:700 15px/1.3 var(--font-head);color:var(--accent)}
 .ctx div{align-content:start}
 .hitung .calcmsg{font-size:13.5px;margin:0}
-#j-tarif,#j-hitung,#j-syarat,#j-langkah,#j-dok,#j-aju{scroll-margin-top:12px}
+#j-tarif,#j-hitung,#j-syarat,#j-langkah,#j-dok,#j-aju,#j-dasar{scroll-margin-top:12px}
 #j-tarif .hint{margin-top:-4px}
 .acc{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
 .acc+.acc{margin-top:8px}
@@ -808,8 +820,8 @@ mark.hi{background:var(--coral-soft);box-shadow:inset 0 -2px 0 var(--coral)}
   <header class="top">
     <div class="tophead">
     <p class="eyebrow">KEP-239/PJ/2026 · PMK 118/2024 s.t.d.d. PMK 71/2026</p>
-    <h1>Pemandu Pengurangan Sanksi <button class="ver" data-vlog="1" aria-expanded="false" aria-controls="vlog" title="Lihat catatan versi">Versi 2.7 <span aria-hidden="true">ⓘ</span></button></h1>
-    <div class="vlog" id="vlog" role="dialog" aria-label="Catatan versi" hidden><div class="vlhead"><p>Catatan versi</p><button class="vlx" data-vlogx="1" aria-label="Tutup">&times;</button></div><ol class="vll"><li><p class="vlh"><b>Versi 2.7</b><span>29 Des 2026</span></p><ul><li>Tanggal bayar boleh dikosongkan. Cukup isi tanggal terbit, batas bayar setiap tarif langsung muncul.</li></ul></li><li><p class="vlh"><b>Versi 2.6</b><span>22 Des 2026</span></p><ul><li>Bunga pembetulan SPT: ditanyakan juga kapan kurang bayarnya dilunasi.</li><li>Bunga telat bayar: istilah "dibayar" menjadi "dilunasi".</li></ul></li><li><p class="vlh"><b>Versi 2.5</b><span>22 Des 2026</span></p><ul><li>Pilihan tanggal lapor dan status SPT untuk denda telat lapor lebih jelas.</li><li>Buat surat: pilih Orang Pribadi atau Badan, lalu penanda tangannya.</li></ul></li><li><p class="vlh"><b>Versi 2.4</b><span>12 Des 2026</span></p><ul><li>Pilih beberapa sanksi dalam satu STP, lalu buat suratnya sekaligus.</li><li>Panduan Cara menggunakan lebih ringkas.</li><li>Tombol Ulang mengambang di Tanya jawab.</li></ul></li><li><p class="vlh"><b>Versi 2.3</b><span>11 Des 2026</span></p><ul><li>Nomor surat permohonan pindah ke bagian 3.</li><li>Peringatan NPWP dan tanggal surat.</li></ul></li><li><p class="vlh"><b>Versi 2.2</b><span>11 Des 2026</span></p><ul><li>Buat surat: satu SKP/STP bisa berisi beberapa sanksi.</li><li>Tanggal ditulis dd/mm/yyyy.</li></ul></li><li><p class="vlh"><b>Versi 2.1</b><span>11 Des 2026</span></p><ul><li>Formulir Kirim pesan di tab Hubungi saya.</li></ul></li><li><p class="vlh"><b>Versi 2.0</b><span>9 Des 2026</span></p><ul><li>Tampilan baru bernuansa taxyapper.</li><li>Daftar surat: unduh banyak surat sekaligus.</li><li>Pratinjau 3 halaman surat.</li><li>Tab Cara menggunakan dan Hubungi saya.</li></ul></li></ol></div>
+    <h1>Pemandu Pengurangan Sanksi <button class="ver" data-vlog="1" aria-expanded="false" aria-controls="vlog" title="Lihat catatan versi">Versi 2.8 <span aria-hidden="true">ⓘ</span></button></h1>
+    <div class="vlog" id="vlog" role="dialog" aria-label="Catatan versi" hidden><div class="vlhead"><p>Catatan versi</p><button class="vlx" data-vlogx="1" aria-label="Tutup">&times;</button></div><ol class="vll"><li><p class="vlh"><b>Versi 2.8</b><span>29 Des 2026</span></p><ul><li>Penjelasan asal tanggal batas, lengkap dengan kutipan KEP-239. Ketuk "Kenapa ...?" di kotak tarif.</li><li>Bunyi diktum dan tarif lainnya bisa dibaca di bagian Dasar aturan.</li></ul></li><li><p class="vlh"><b>Versi 2.7</b><span>29 Des 2026</span></p><ul><li>Tanggal bayar boleh dikosongkan. Cukup isi tanggal terbit, batas bayar setiap tarif langsung muncul.</li></ul></li><li><p class="vlh"><b>Versi 2.6</b><span>22 Des 2026</span></p><ul><li>Bunga pembetulan SPT: ditanyakan juga kapan kurang bayarnya dilunasi.</li><li>Bunga telat bayar: istilah "dibayar" menjadi "dilunasi".</li></ul></li><li><p class="vlh"><b>Versi 2.5</b><span>22 Des 2026</span></p><ul><li>Pilihan tanggal lapor dan status SPT untuk denda telat lapor lebih jelas.</li><li>Buat surat: pilih Orang Pribadi atau Badan, lalu penanda tangannya.</li></ul></li><li><p class="vlh"><b>Versi 2.4</b><span>12 Des 2026</span></p><ul><li>Pilih beberapa sanksi dalam satu STP, lalu buat suratnya sekaligus.</li><li>Panduan Cara menggunakan lebih ringkas.</li><li>Tombol Ulang mengambang di Tanya jawab.</li></ul></li><li><p class="vlh"><b>Versi 2.3</b><span>11 Des 2026</span></p><ul><li>Nomor surat permohonan pindah ke bagian 3.</li><li>Peringatan NPWP dan tanggal surat.</li></ul></li><li><p class="vlh"><b>Versi 2.2</b><span>11 Des 2026</span></p><ul><li>Buat surat: satu SKP/STP bisa berisi beberapa sanksi.</li><li>Tanggal ditulis dd/mm/yyyy.</li></ul></li><li><p class="vlh"><b>Versi 2.1</b><span>11 Des 2026</span></p><ul><li>Formulir Kirim pesan di tab Hubungi saya.</li></ul></li><li><p class="vlh"><b>Versi 2.0</b><span>9 Des 2026</span></p><ul><li>Tampilan baru bernuansa taxyapper.</li><li>Daftar surat: unduh banyak surat sekaligus.</li><li>Pratinjau 3 halaman surat.</li><li>Tab Cara menggunakan dan Hubungi saya.</li></ul></li></ol></div>
     <p class="byline">by <a href="https://taxyapper.my.id" target="_blank" rel="noopener">taxyapper</a></p>
     <p class="lede">Jawab beberapa pertanyaan singkat: kapan surat terbit, suratnya apa, sanksinya apa, lalu kapan pajak atau sanksinya dibayar. Hasilnya tarif pengurangan menurut lampiran KEP-239/PJ/2026, langkah yang perlu dilakukan, dan batas waktunya.</p>
     </div>
@@ -1331,7 +1343,110 @@ function resolve(a, today){
   return {out:r.out,tier:ev.i,ev:ev};
 }
 
-if(typeof module!=='undefined') module.exports={SANKSI,OUT,OBJEK,OBJEK_BY_WAKTU,TAHAP,WHY,route,payOpts,resolve,evalRel,evalPlan,BELUM,sanksiList,addM,D,rangeText,lineRange,objekOf};
+/* ---------- Bunyi aturan ----------
+   Kutipan persis KEP-239/PJ/2026. Jangan diubah kecuali aturannya berubah; logic_test9.js
+   mencocokkannya kata per kata dengan naskah. Baris baru = pemenggalan huruf atau angka. */
+const DIKTUM = {
+  a:'sanksi administratif yang timbul atas keterlambatan penyampaian Surat Pemberitahuan Tahunan Pajak Penghasilan untuk Tahun Pajak sampai dengan Tahun Pajak 2025 dan/atau Surat Pemberitahuan Masa untuk Masa Pajak sampai dengan Masa Pajak September 2026, dengan status kurang bayar, yang disampaikan dalam periode tanggal 8 Oktober 2026 sampai dengan tanggal 30 Juni 2027;',
+  b:'sanksi administratif yang timbul atas pembetulan yang dilakukan oleh Wajib Pajak dengan kemauan sendiri atas Surat Pemberitahuan Tahunan Pajak Penghasilan untuk Tahun Pajak sampai dengan Tahun Pajak 2025 dan/atau Surat Pemberitahuan Masa untuk Masa Pajak sampai dengan Masa Pajak September 2026, dengan status kurang bayar, yang disampaikan dan dibayar atau disetor dalam periode tanggal 8 Oktober 2026 sampai dengan tanggal 30 Juni 2027;',
+  c:'sanksi administratif yang timbul atas keterlambatan pembayaran atau penyetoran pajak yang terutang dalam Surat Pemberitahuan Tahunan Pajak Penghasilan untuk Tahun Pajak sampai dengan Tahun Pajak 2025 dan/atau atas pajak yang terutang untuk suatu saat atau Masa Pajak sebagaimana tercantum dalam Surat Pemberitahuan Masa untuk Masa Pajak sampai dengan Masa Pajak September 2026, yang disampaikan dan dibayar atau disetor dalam periode tanggal 8 Oktober 2026 sampai dengan tanggal 30 Juni 2027;',
+  d:'sanksi administratif yang tercantum dalam surat ketetapan pajak, surat ketetapan pajak Pajak Bumi dan Bangunan, atau surat tagihan pajak berdasarkan hasil pemeriksaan yang diterbitkan dalam periode tanggal 8 Oktober 2026 sampai dengan tanggal 30 Juni 2027 dan atas pokok pajak terutang terkait dibayar atau disetor sampai dengan tanggal 30 Juni 2027;',
+  e:'sanksi administratif yang tercantum dalam surat ketetapan pajak, surat ketetapan pajak Pajak Bumi dan Bangunan, surat tagihan pajak, atau surat tagihan pajak Pajak Bumi dan Bangunan, yang telah diterbitkan sebelum tanggal 8 Oktober 2026 dan atas pokok pajak, utang pajak, dan/atau sebagian dari sanksi administratif terkait dibayar sampai dengan tanggal 30 Juni 2027;',
+  f:'sanksi administratif yang tercantum dalam surat tagihan pajak atau surat tagihan pajak Pajak Bumi dan Bangunan yang diterbitkan dalam periode tanggal 8 Oktober 2026 sampai dengan tanggal 30 Juni 2027 dan atas pokok pajak terutang, utang pajak, dan/atau atas sebagian dari sanksi administratif terkait dibayar sampai dengan tanggal 30 Juni 2027; dan',
+  g:'sanksi administratif yang tercantum dalam surat ketetapan pajak berdasarkan hasil pemeriksaan atas harta yang belum atau kurang diungkapkan sebagaimana diatur dalam Peraturan Menteri Keuangan Nomor 196/PMK.03/2021 tentang Tata Cara Pelaksanaan Program Pengungkapan Sukarela Wajib Pajak yang diterbitkan dalam periode tanggal 8 Oktober 2026 sampai dengan tanggal 31 Desember 2027 dan atas pokok pajak terutang terkait dibayar atau disetor sampai dengan tanggal 31 Desember 2027.'
+};
+const DIKTUM_KEDUA = 'Sanksi administratif sebagaimana dimaksud dalam Diktum KESATU huruf d, huruf e, dan huruf f termasuk denda administratif Pajak Bumi dan Bangunan.';
+const BUNYI = (function(){
+  const s1='dalam periode tanggal 8 Oktober 2026 sampai dengan tanggal 31 Desember 2026', s2='dalam periode tanggal 1 Januari 2027 sampai dengan tanggal 31 Maret 2027', s3='dalam periode tanggal 1 April 2027 sampai dengan tanggal 30 Juni 2027', sH='dalam periode tanggal 1 Januari 2027 sampai dengan tanggal 30 Juni 2027';
+  const S=[s1,s2,s3], win3=f=>S.map(f);
+  const LAMA='diterbitkan sebelum tanggal 8 Oktober 2026.';
+  const E27='paling lambat sampai dengan tanggal 30 Juni 2027.', E27P='paling lambat sampai dengan tanggal 31 Desember 2027.';
+  const rel3=(d,e)=>['Pelunasan pokok pajak dilakukan paling lambat 1 (satu) bulan setelah tanggal diterbitkannya '+d+', '+e,
+    'Pelunasan pokok pajak dilakukan setelah 1 (satu) bulan dan paling lambat 2 (dua) bulan setelah tanggal diterbitkannya '+d+', '+e,
+    'Pelunasan pokok pajak dilakukan setelah 2 (dua) bulan setelah tanggal diterbitkannya '+d+', '+e];
+  const SKP='surat ketetapan pajak kurang bayar, surat ketetapan pajak kurang bayar tambahan, atau surat ketetapan pajak Pajak Bumi dan Bangunan';
+  const skp=rel3(SKP,E27);
+  const STPB='paling lambat 1 (satu) bulan setelah tanggal diterbitkannya surat tagihan pajak, dengan pembayaran sanksi administratif dimaksud dilakukan paling lambat sampai dengan tanggal 30 Juni 2027.';
+  const BYR='paling lambat tanggal 31 Desember 2026 atas sanksi administratif dimaksud, yang pembayarannya dilakukan '+s1+'; atau';
+  const B25='Wajib Pajak telah membayar sanksi administratif tersebut sebesar 25% setelah 1 (satu) bulan setelah tanggal diterbitkannya surat tagihan pajak, dengan pembayaran sanksi administratif dimaksud dilakukan paling lambat sampai dengan tanggal 30 Juni 2027.';
+  const SPT8='Wajib Pajak:\na) telah menyampaikan Surat Pemberitahuan dan/atau pembetulan Surat Pemberitahuan yang dilakukan sebelum tanggal 8 Oktober 2026; dan\nb) ';
+  const lunas=(x,dok)=>[['10%',s1],['25%',sH]].map(p=>'Wajib Pajak:\na) telah melunasi '+x+' sebelum tanggal 8 Oktober 2026; dan\nb) telah membayar sanksi administratif dimaksud sebesar '+p[0]+', yang pembayarannya dilakukan '+p[1]+',\natas '+dok+' yang '+LAMA);
+  const dSKP='surat ketetapan pajak atau surat ketetapan pajak Pajak Bumi dan Bangunan', dSTP='surat tagihan pajak atau surat tagihan pajak Pajak Bumi dan Bangunan';
+  const UP=k=>'utang pajak, dalam hal surat ketetapan pajak diajukan keberatan; atau\n'+k+' pokok pajak, dalam hal surat ketetapan pajak atau surat ketetapan pajak Pajak Bumi dan Bangunan tidak diajukan keberatan,';
+  const LNS='Wajib Pajak:\na) telah melunasi:\n1) '+UP('2)')+'\nsebelum tanggal 8 Oktober 2026; dan\nb) telah membayar sanksi administratif dimaksud ';
+  const spt=win3(p=>'Penyampaian Surat Pemberitahuan dilakukan '+p+'.');
+  return {
+    b1a:win3(p=>'Untuk Wajib Pajak yang baru terdaftar atau Pengusaha Kena Pajak yang baru dikukuhkan '+p+' dan Wajib Pajak atau Pengusaha Kena Pajak dimaksud menyampaikan Surat Pemberitahuan untuk Tahun Pajak 2025 dan sebelumnya dan/atau untuk Masa Pajak sampai dengan Masa Pajak September 2026.'),
+    b1c:rel3('surat ketetapan pajak kurang bayar sehubungan dengan Program Pengungkapan Sukarela atau surat ketetapan pajak kurang bayar tambahan',E27P),
+    b2a:spt, b2c:spt,
+    /* Baris 50% di naskah memang tertulis "sampai dengan 31 Maret 2027", tanpa kata "tanggal". */
+    b2b:win3(p=>'Pembetulan Surat Pemberitahuan dilakukan '+p.replace('tanggal 31 Maret','31 Maret')+'.'),
+    b2d:rel3('surat tagihan pajak',E27),
+    b2e:[SPT8+'telah membayar sanksi administratif sebesar 10% yang dilakukan:\n1) '+BYR+'\n2) '+STPB,
+      SPT8+'telah membayar sanksi administratif sebesar 25% setelah 1 (satu) bulan setelah tanggal diterbitkannya surat tagihan pajak, dengan pembayaran sanksi administratif dimaksud dilakukan paling lambat sampai dengan tanggal 30 Juni 2027.'],
+    b2h:['Wajib Pajak telah membayar sanksi administratif sebesar 10% yang dilakukan:\na) '+BYR+'\nb) '+STPB, B25],
+    b2i:['Wajib Pajak telah melunasi pokok pajak Pajak Penghasilan terutang '+s1+' dan penerbitan surat tagihan pajak atas sanksi administratif dimaksud dilakukan dalam periode tanggal 8 Oktober 2026 sampai dengan tanggal 30 Juni 2027.'],
+    s18a:['Pelunasan pokok pajak dilakukan:\na) paling lambat tanggal 31 Desember 2026 atas '+SKP+' yang diterbitkan '+s1+'; atau\nb) paling lambat 1 (satu) bulan setelah tanggal diterbitkannya '+SKP+', '+E27, skp[1], skp[2]],
+    s18b:['Wajib Pajak telah membayar sanksi administratif sebesar 10% yang dilakukan:\na) paling lambat tanggal 31 Desember 2026 dan penerbitan surat tagihan pajak atas sanksi administratif dimaksud dilakukan '+s1+'; atau\nb) '+STPB, B25],
+    s19a:win3(p=>'Pelunasan pokok pajak '+p+', atas '+dSTP+' yang '+LAMA),
+    s19b:win3(p=>'Pelunasan pokok pajak '+p+', atas '+dSKP+' yang '+LAMA),
+    s19c:['Wajib Pajak telah membayar sanksi administratif tersebut sebesar 10%, dengan pembayaran sanksi administratif dimaksud dilakukan '+s1+', atas surat tagihan pajak yang '+LAMA,
+      'Wajib Pajak telah membayar sanksi administratif tersebut sebesar 25% dengan pembayaran sanksi administratif dimaksud dilakukan '+sH+', atas surat tagihan pajak yang '+LAMA],
+    s20:win3(p=>'Wajib Pajak telah melunasi utang pajak '+p+', atas surat tagihan pajak yang '+LAMA),
+    s21a:lunas('pokok pajak',dSKP), s21c:lunas('pokok pajak',dSTP), s21b:lunas('utang pajak','surat tagihan pajak'),
+    s22a:win3(p=>'Wajib Pajak telah melunasi:\na) '+UP('b)')+'\n'+p+', atas '+dSTP+' yang diterbitkan dalam periode tanggal 8 Oktober 2026 sampai dengan tanggal 30 Juni 2027.'),
+    s22b:[LNS+'dalam '+dSTP+' sebesar 10%, yang dilakukan:\n1) paling lambat tanggal 31 Desember 2026 dan penerbitan surat tagihan pajak atas sanksi administratif dimaksud dilakukan '+s1+'; atau\n2) paling lambat 1 (satu) bulan setelah tanggal diterbitkannya '+dSTP+', dan pembayaran sanksi administratif dimaksud dilakukan paling lambat sampai dengan tanggal 30 Juni 2027.',
+      LNS+'sebesar 25% setelah 1 (satu) bulan setelah tanggal diterbitkannya '+dSTP+', dengan pembayaran sanksi administratif dimaksud dilakukan paling lambat sampai dengan tanggal 30 Juni 2027.']
+  };
+})();
+/* Huruf Diktum KESATU untuk baris dan sanksi yang dipilih. */
+const diktumOf = (o,s) => (o.scope.find(p=>p[1]===s)||o.scope[0])[0];
+
+/* Penjelasan "Kenapa tanggal ini?". Kutipannya bunyi aturan; hitung dan catatan adalah
+   keterangan aplikasi, karena KEP-239 tidak merinci cara menghitung "1 bulan". */
+const CTH = {
+  s18a:'Lampiran huruf E angka 2 huruf a, Contoh 2 (SKPKB 2 Des 2026 dilunasi 2 Jan 2027 masih 100%, dilunasi 3 Jan 2027 menjadi 50%)',
+  b2d:'Lampiran huruf E angka 1 huruf c (STP 12 Okt 2026 dilunasi 12 Des 2026 masih 50%)',
+  stp:'Lampiran huruf E angka 3 huruf e, Contoh 4 (STP 16 Des 2026 dibayar 16 Jan 2027 masih 90%, dibayar 17 Jan 2027 menjadi 75%)'
+};
+function kenapa(id, tier, Ts){
+  const o = OUT[id], n = o.tiers.length, i = tier<0 ? n-1 : tier, t = o.tiers[i];
+  const k = {pct:t.pct, kutip:BUNYI[id][i], hitung:[], catatan:''};
+  if(tier<0){
+    k.judul = 'Kenapa tidak ada pengurangan?';
+    k.hitung.push(o.mode==='rel' ? 'Batas paling akhir di lampiran adalah '+fdS(D(t.spec[0].end))+' dan sudah lewat.'
+      : n===1 ? 'Ini satu-satunya baris di tabel lampiran untuk sanksi ini, dan jawaban Anda tidak memenuhinya.'
+      : 'Ini baris terakhir di tabel lampiran. Jawaban Anda tidak memenuhi baris ini maupun baris sebelumnya.');
+    return k;
+  }
+  if(o.mode==='win'){
+    k.judul = 'Kenapa '+fdS(D(t.until))+'?';
+    k.hitung.push('Tanggal ini tertulis langsung di lampiran, jadi tidak dihitung dari tanggal terbit.');
+    return k;
+  }
+  const T = D(Ts), eff = effRanges(o,T), r = eff[i].r, end = D(t.spec[0].end||t.spec[t.spec.length-1].end);
+  const tambah = m => { const x = addM(T,m);
+    return 'terbit '+fdS(T)+' + '+m+' bulan = '+fdS(x)+(x>end ? ', tetapi dibatasi paling lambat '+fdS(end) : ''); };
+  const cap = x => x.charAt(0).toUpperCase()+x.slice(1);
+  k.judul = i===0 ? 'Kenapa '+fdS(r[1])+'?' : 'Kenapa '+fdS(r[0])+' s.d. '+fdS(r[1])+'?';
+  let j = i-1; while(j>0 && !eff[j].r) j--;   // tarif di atasnya yang benar-benar punya rentang
+  if(i>0) k.hitung.push('Sampai '+fdS(r[0]-DAY)+' masih berlaku tarif '+o.tiers[j].pct+'%, jadi tarif '+t.pct+'% mulai '+fdS(r[0])+'.');
+  if(t.spec.length>1){
+    const L = /^b2e$|^s22b$/.test(id) ? ['Angka 1)','Angka 2)'] : ['Huruf a)','Huruf b)'];
+    const A = lineRange(t.spec[0],T);
+    k.hitung.push(A ? L[0]+': '+fdS(A[1])+'.' : L[0]+' tidak dipakai, karena terbitnya setelah 31 Des 2026.', L[1]+': '+tambah(1)+'.');
+    if(A) k.hitung.push('Keduanya dihubungkan kata "atau". Aplikasi memakai yang lebih akhir, yaitu '+fdS(r[1])+', sejalan dengan contoh kasus di lampiran.');
+  } else if(t.spec[0].upTo) k.hitung.push(cap(tambah(t.spec[0].upTo))+'.');
+  else k.hitung.push('Batas akhir '+fdS(r[1])+' tertulis langsung di lampiran.');
+  k.catatan = 'KEP-239 tidak merinci cara menghitung "1 bulan". ' + (id==='b1c'
+    ? 'Aplikasi memakai tanggal yang sama pada bulan berikutnya, tetapi dua contoh kasus PPS di lampiran tidak sepenuhnya sejalan dengan cara ini. Untuk pelunasan di sekitar batas 1 atau 2 bulan, konfirmasikan ke KPP.'
+    : 'Aplikasi memakai tanggal yang sama pada bulan berikutnya, mengikuti contoh kasus '+(CTH[id]||CTH.stp)+'.');
+  const m = t.spec[t.spec.length-1].upTo || t.spec[0].after;
+  if(new Date(addM(T,m)).getUTCDate()!==new Date(T).getUTCDate()) k.catatan += ' Jika tanggal itu tidak ada pada bulan tujuan, dipakai hari terakhir bulan tersebut.';
+  return k;
+}
+
+if(typeof module!=='undefined') module.exports={DIKTUM,DIKTUM_KEDUA,BUNYI,kenapa,diktumOf,effRanges,SANKSI,OUT,OBJEK,OBJEK_BY_WAKTU,TAHAP,WHY,route,payOpts,resolve,evalRel,evalPlan,BELUM,sanksiList,addM,D,rangeText,lineRange,objekOf};
 </script>
 
 <script id="surat">
@@ -2014,10 +2129,48 @@ const IMG = {
     }).join('');
     return '<details class="scope"><summary>Sanksi pada baris ini ('+o.scope.length+')</summary><ul>'+li+'</ul></details>';
   }
-  function factsHTML(o, extra){
-    return '<dl class="facts"><dt>Dasar</dt><dd>KEP-239/PJ/2026, '+o.ref+'</dd>'+
-      '<dt>Kondisi</dt><dd><ul>'+o.kondisi.map(k=>'<li>'+k+'</li>').join('')+'</ul></dd>'+
-      '<dt>Syarat khusus</dt><dd><ul>'+arr(o.syarat).concat(extra||[]).map(k=>'<li>'+k+'</li>').join('')+'</ul></dd></dl>';
+  /* Bunyi aturan: kutipan persis (BUNYI, DIKTUM), dipenggal menurut huruf dan angka seperti naskahnya. */
+  function kutipHTML(txt, tebal){
+    let lv = 0;
+    return '<blockquote class="kutip">'+txt.split('\n').map(function(l){
+      const m = l.match(/^([a-z]\)|\d\)) (.*)$/);
+      if(m){ lv = /\d/.test(m[1]) && /\na\) /.test(txt) ? 2 : 1; }
+      else lv = /^sebelum /.test(l) ? 1 : 0;
+      let b = esc(m ? m[2] : l);
+      if(tebal) b = b.replace(/((?:paling lambat|setelah) \d \([a-z]+\) bulan|paling lambat (?:sampai dengan )?tanggal \d+ \w+ \d{4}|sampai dengan (?:tanggal )?\d+ \w+ \d{4})/g,'<b>$1</b>');
+      return '<p class="kl'+lv+(!m&&lv?' lanj':'')+'">'+(m?'<span>'+m[1]+'</span>':'')+'<span>'+b+'</span></p>';
+    }).join('')+'</blockquote>';
+  }
+  const lampRef = o => o.ref.split(' · ')[0];
+  function kenapaHTML(id, r){
+    const o = OUT[id], k = kenapa(id, r.tier, st.a.tglT);
+    return '<div class="kenapa"><h3>'+k.judul+'</h3><p class="hint">'+lampRef(o)+' KEP-239/PJ/2026, persyaratan khusus tarif '+k.pct+'%:</p>'+kutipHTML(k.kutip, true)+
+      '<ul class="rules">'+k.hitung.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(k.catatan?'<p class="hint">'+k.catatan+'</p>':'')+'</div>';
+  }
+  function bunyiHTML(id, tier){
+    const o = OUT[id], h = diktumOf(o, st.a.sanksi);
+    return '<details class="bunyi"><summary>Baca bunyi aturan</summary><div class="fold">'+
+      '<p class="bh">Diktum KESATU huruf '+h+'</p><p class="hint">Wajib Pajak diberikan pengurangan atau penghapusan sanksi administratif atas:</p>'+kutipHTML(DIKTUM[h])+
+      (/^pbb/.test(st.a.sanksi||'') ? '<p class="bh">Diktum KEDUA</p>'+kutipHTML(DIKTUM_KEDUA) : '')+
+      o.tiers.map((t,i)=>i===(tier<0?o.tiers.length-1:tier) ? '' : '<p class="bh">'+lampRef(o)+', persyaratan khusus tarif '+t.pct+'%</p>'+kutipHTML(BUNYI[id][i])).join('')+
+      '</div></details>';
+  }
+  /* Kondisi yang isinya sama dengan bunyi diktum diringkas. Yang tidak ada di diktum tetap ditulis lengkap. */
+  const KDIK = {
+    a:'SPT Kurang Bayar (Tahunan PPh sampai Tahun Pajak 2025, Masa sampai September 2026) disampaikan 8 Okt 2026 s.d. 30 Jun 2027',
+    b:'SPT Kurang Bayar (Tahunan PPh sampai Tahun Pajak 2025, Masa sampai September 2026) dibetulkan dengan kemauan sendiri, termasuk karena SP2DK atau surat imbauan, serta disampaikan dan dibayar 8 Okt 2026 s.d. 30 Jun 2027',
+    c:'SPT (Tahunan PPh sampai Tahun Pajak 2025, Masa sampai September 2026) disampaikan dan pajaknya dibayar 8 Okt 2026 s.d. 30 Jun 2027',
+    d:'Hasil pemeriksaan, terbit 8 Okt 2026 s.d. 30 Jun 2027, dan pokok pajaknya dibayar paling lambat 30 Jun 2027',
+    e:'Terbit sebelum 8 Okt 2026, dan pembayaran yang disyaratkan dilakukan paling lambat 30 Jun 2027',
+    f:'Terbit 8 Okt 2026 s.d. 30 Jun 2027, dan pembayaran yang disyaratkan dilakukan paling lambat 30 Jun 2027',
+    g:'SKP hasil pemeriksaan atas harta PPS, terbit 8 Okt 2026 s.d. 31 Des 2027, dan pokok pajaknya dibayar paling lambat 31 Des 2027'
+  };
+  function factsHTML(o, id, tier){
+    const h = diktumOf(o, st.a.sanksi);
+    const kond = [KDIK[h]].concat(o.kondisi.filter(k=>/keberatan|baru terdaftar/.test(k)));
+    return '<dl class="facts"><dt>Dasar</dt><dd>KEP-239/PJ/2026, '+lampRef(o)+' · Diktum KESATU huruf '+h+bunyiHTML(id, tier)+'</dd>'+
+      '<dt>Kondisi</dt><dd><ul>'+kond.map(k=>'<li>'+k+'</li>').join('')+'</ul></dd>'+
+      '<dt>Syarat khusus</dt><dd><ul>'+arr(o.syarat).map(k=>'<li>'+k+'</li>').join('')+'</ul></dd></dl>';
   }
   const lama7 = id => id==='b2a' && st.a.waktu==='sebelum';
   function notesHTML(o, list){
@@ -2161,16 +2314,17 @@ const IMG = {
     const ans = rel
       ? 'Jawaban: '+dn(o)+' terbit '+fdS(T)+(belumB() ? ', tanggal bayar belum ditentukan.' : ', '+(o.verb==='pokok pajak dilunasi'?'dilunasi ':'dibayar ')+fdS(D(st.a.tglB))+'.')
       : 'Jawaban: '+r.opt.t+'.';
+    const kenapaBtn = '<button class="link knp" data-jump="j-dasar">'+kenapa(r.out, r.tier, st.a.tglT).judul+'</button>';
     let pick;
     if(r.tier>=0){
       const t = o.tiers[r.tier];
       pick = '<div class="pick"><div class="tile t'+t.pct+'">'+t.pct+'%<small>pengurangan</small></div><div>'+
         '<p class="pk1">Sanksi '+(rel&&belumB()?'dapat ':'')+'dikurangi '+t.pct+'%</p><p class="pk2">'+ans+'</p>'+
-        (rel&&belumB() ? batasHTML(o,r) : pickDue(o,r))+kbWarn(r.out)+'</div></div>';
+        (rel&&belumB() ? batasHTML(o,r) : pickDue(o,r))+kenapaBtn+kbWarn(r.out)+'</div></div>';
     } else {
       pick = '<div class="pick"><div class="tile t0">0%<small>pengurangan</small></div><div>'+
         '<p class="pk1">Tidak ada pengurangan</p><p class="pk2">'+ans+'</p>'+
-        '<ul><li>'+(rel&&belumB()?'Batas bayar untuk semua tarif pada tabel ini sudah lewat.':'Tanggal atau periode ini tidak masuk baris mana pun pada tabel ini.')+'</li></ul>'+kbWarn(r.out)+'</div></div>';
+        '<ul><li>'+(rel&&belumB()?'Batas bayar untuk semua tarif pada tabel ini sudah lewat.':'Tanggal atau periode ini tidak masuk baris mana pun pada tabel ini.')+'</li></ul>'+kenapaBtn+kbWarn(r.out)+'</div></div>';
     }
     let nowTip = '';
     if(rel){
@@ -2198,14 +2352,14 @@ const IMG = {
     const cek = '<div class="sect"><h3>Syarat umum</h3><p class="hint">Berlaku untuk semua tarif (Diktum KETIGA dan KEEMPAT KEP-239/PJ/2026, Pasal 23 PMK 118/2024 s.t.d.d. PMK 71/2026).</p><ul class="rules">'+SYARAT_UMUM.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
     const steps = '<div class="sect"><h3>Yang perlu dilakukan</h3><ol class="steps">'+stepsList(o,r).map(x=>'<li>'+x+'</li>').join('')+'</ol></div>';
     const jumps = '<nav class="jumps" aria-label="Lompat ke bagian"><span>Lompat ke:</span>'+
-      [['j-hitung','Hitung'],['j-tarif','Tarif'],['j-syarat','Syarat'],['j-langkah','Langkah'],['j-dok','Dokumen'],['j-aju','Ajukan']].map(x=>'<button class="pill" data-jump="'+x[0]+'">'+x[1]+'</button>').join('')+'</nav>';
+      [['j-hitung','Hitung'],['j-tarif','Tarif'],['j-syarat','Syarat'],['j-langkah','Langkah'],['j-dok','Dokumen'],['j-aju','Ajukan'],['j-dasar','Dasar']].map(x=>'<button class="pill" data-jump="'+x[0]+'">'+x[1]+'</button>').join('')+'</nav>';
     const calcBox = '<div class="hitung" id="j-hitung"><p class="hh">Hitung nominal</p><div class="field"><label for="nom">Sisa sanksi per 8 Oktober 2026 (Rp)<em>contoh</em></label><input id="nom" inputmode="numeric" autocomplete="off" value="'+st.nom+'"><small class="fh">Jumlah sanksi di SKP atau STP. Jika sebagian sudah dibayar sebelum 8 Oktober 2026, isi sisanya saja.</small></div>'+
       '<p class="calcmsg" id="calcmsg"></p></div>';
     const tarifBox = '<div class="sect" id="j-tarif"><h3>'+(rel?'Tarif dan syaratnya, dengan tanggal pasti':'Semua tarif pada baris ini')+'</h3><p class="hint">'+(rel&&belumB()?'Tarif terbesar yang masih bisa dikejar diberi bingkai.':'Tarif yang sesuai jawaban Anda diberi bingkai.')+' Nominal di setiap tarif mengikuti isian Hitung nominal.</p><div id="tiers"></div></div>';
     const docAju = docsHTML(o,r).replace('<div class="sect gapt">','<div class="sect gapt" id="j-dok">')+ajukanHTML(o,r).replace('<div class="sect gapt">','<div class="sect gapt" id="j-aju">');
     const head = '<section class="verdict" tabindex="-1"><div class="vhead"><p class="eyebrow">Hasil · '+TAHAP[o.tahap]+' · '+s.p+'</p><h2>'+o.name+'</h2></div>'+
       '<div class="vtop">'+pick+calcBox+'</div>'+jumps+nowTip+p14Note+belumNote+tarifBox+keNote+'<div class="duo">'+cek.replace('<div class="sect">','<div class="sect" id="j-syarat">')+steps.replace('<div class="sect">','<div class="sect" id="j-langkah">')+'</div>'+
-      docAju+'<details class="dasar"><summary>Dasar aturan, kondisi, dan contoh kasus</summary><div class="fold">'+factsHTML(o)+notesHTML(o, o.notes.filter(n=>!(p14Note && n===NOTE_P14)))+'</div></details>'+scopeHTML(o, st.a.sanksi)+
+      docAju+'<details class="dasar" id="j-dasar"><summary>Dasar aturan, bunyi aturan, dan contoh kasus</summary><div class="fold">'+kenapaHTML(r.out,r)+factsHTML(o,r.out,r.tier)+notesHTML(o, o.notes.filter(n=>n!==NOTE_REL && !(p14Note && n===NOTE_P14)))+'</div></details>'+scopeHTML(o, st.a.sanksi)+
       '<div class="row"><button class="btn" data-copy="1">Salin ringkasan</button></div>'+lainHTML(opt2('data-edit="'+(rel?'tglT':'bayar')+'"','Ubah '+(rel?'tanggal':'periode')+' saja','Sanksi tetap sama, '+(rel?'ganti tanggal terbit atau tanggal bayar':'ganti periode pembayaran')+'.'))+'</section>';
     return head;
   }
@@ -2979,7 +3133,7 @@ const IMG = {
   function sideNav(r){
     if(r.q) return '<div class="sidenav"><p class="eyebrow">Butuh bantuan?</p><p>Letak tanggal terbit, pasal sanksi, dan jumlah sanksi ditunjukkan di tab '+bacaLink('Baca surat')+'. Penjelasan setiap langkah ada di tab '+tabLink('cara','Cara menggunakan')+'.</p></div>';
     const o = OUT[r.out];
-    const items = o ? [['j-hitung','Hitung nominal'],['j-tarif','Semua tarif'],['j-syarat','Syarat umum'],['j-langkah','Yang perlu dilakukan'],['j-dok','Siapkan dokumen'],['j-aju','Ajukan permohonan']] : [];
+    const items = o ? [['j-hitung','Hitung nominal'],['j-tarif','Semua tarif'],['j-syarat','Syarat umum'],['j-langkah','Yang perlu dilakukan'],['j-dok','Siapkan dokumen'],['j-aju','Ajukan permohonan'],['j-dasar','Dasar dan bunyi aturan']] : [];
     return '<nav class="sidenav" aria-label="Lompat ke bagian hasil"><p class="eyebrow">Lompat ke</p>'+items.map(x=>'<button class="sj" data-jump="'+x[0]+'">'+x[1]+'</button>').join('')+
       '<button class="btn" data-jump="lain">&#8635; Cek sanksi lain</button></nav>';
   }
@@ -3053,7 +3207,7 @@ const IMG = {
     if(t.dataset.bclear){ st.bask = true; rerender(); return; }
     if(t.dataset.bclear0){ st.bask = false; rerender(); return; }
     if(t.dataset.bclear2){ st.batch = []; st.bi = -1; st.bask = false; st.bmsg = 'Daftar surat dikosongkan.'; rerender(); return; }
-    if(t.dataset.jump){ const el = document.getElementById(t.dataset.jump); if(el) el.scrollIntoView({block:'start'}); return; }
+    if(t.dataset.jump){ const el = document.getElementById(t.dataset.jump); if(el){ if(el.tagName==='DETAILS') el.open = true; el.scrollIntoView({block:'start'}); } return; }
     if(t.dataset.zoom){ const box = t.closest('.annfig').querySelector('.annbox'); const z = box.classList.toggle('zoom'); t.textContent = z ? 'Perkecil gambar' : 'Perbesar gambar'; return; }
     if(t.dataset.multi){ st.multi = !st.multi; st.msel = []; render(false); return; }
     if(t.dataset.msel){
