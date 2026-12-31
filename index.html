@@ -772,6 +772,19 @@ button.ver:hover{filter:brightness(.97);box-shadow:0 0 0 2px var(--coral-soft)}
 .pick .batas{list-style:none;padding:0;margin:8px 0 10px;display:grid;gap:6px}
 .batas li{display:grid;grid-template-columns:3.4em 1fr;gap:8px;align-items:baseline}
 .batas .bp{font-weight:700}
+.tglp{margin:10px 0 8px;border:1px solid var(--accent);border-radius:12px;background:var(--accent-soft);overflow:hidden}
+.tglp div{padding:9px 13px}
+.tglp div+div{border-top:1px solid var(--line-strong)}
+.tglp dt{font-size:14px;line-height:1.4}
+.tglp dd{margin:1px 0 0;font-size:14px;line-height:1.45}
+.tglp dd b{font-size:1.12rem;font-weight:700}
+.tglp .sisa{display:inline-block;margin-left:2px;padding:1px 9px;border-radius:999px;background:var(--surface);font-size:12.5px;font-weight:700;white-space:nowrap}
+.tglp .sisa.dekat{background:var(--coral);color:var(--on-coral)}
+.tglp small{display:block;font-size:12.5px;color:var(--muted)}
+.batlab{font-size:13px;color:var(--muted);margin-top:8px}
+@media (min-width:1000px){ .vtop .pick{align-items:start} }
+.fabr{transition:opacity .2s,transform .2s}
+@media (max-width:999px){ .fab.foto,.fabr.foto{opacity:0;transform:translateY(12px);pointer-events:none;visibility:hidden} }
 .batas li.off{opacity:.6}
 .vll{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .vll>li{border-top:1px dashed var(--line);padding-top:8px}
@@ -820,8 +833,8 @@ mark.hi{background:var(--coral-soft);box-shadow:inset 0 -2px 0 var(--coral)}
   <header class="top">
     <div class="tophead">
     <p class="eyebrow">KEP-239/PJ/2026 · PMK 118/2024 s.t.d.d. PMK 71/2026</p>
-    <h1>Pemandu Pengurangan Sanksi <button class="ver" data-vlog="1" aria-expanded="false" aria-controls="vlog" title="Lihat catatan versi">Versi 2.9 <span aria-hidden="true">ⓘ</span></button></h1>
-    <div class="vlog" id="vlog" role="dialog" aria-label="Catatan versi" hidden><div class="vlhead"><p>Catatan versi</p><button class="vlx" data-vlogx="1" aria-label="Tutup">&times;</button></div><ol class="vll"><li><p class="vlh"><b>Versi 2.9</b><span>30 Des 2026</span></p><ul><li>Denda telat lapor SPT Kurang Bayar: ditanyakan juga kapan kurang bayarnya dilunasi, termasuk dengan deposit.</li><li>Keterangan untuk UMKM dengan PPh Final 0,5%.</li><li>Petunjuk tanggal pelunasan jika dibayar beberapa kali atau memakai deposit.</li></ul></li><li><p class="vlh"><b>Versi 2.8</b><span>29 Des 2026</span></p><ul><li>Penjelasan asal tanggal batas, lengkap dengan kutipan KEP-239. Ketuk "Kenapa ...?" di kotak tarif.</li><li>Bunyi diktum dan tarif lainnya bisa dibaca di bagian Dasar aturan.</li></ul></li><li><p class="vlh"><b>Versi 2.7</b><span>29 Des 2026</span></p><ul><li>Tanggal bayar boleh dikosongkan. Cukup isi tanggal terbit, batas bayar setiap tarif langsung muncul.</li></ul></li><li><p class="vlh"><b>Versi 2.6</b><span>22 Des 2026</span></p><ul><li>Bunga pembetulan SPT: ditanyakan juga kapan kurang bayarnya dilunasi.</li><li>Bunga telat bayar: istilah "dibayar" menjadi "dilunasi".</li></ul></li><li><p class="vlh"><b>Versi 2.5</b><span>22 Des 2026</span></p><ul><li>Pilihan tanggal lapor dan status SPT untuk denda telat lapor lebih jelas.</li><li>Buat surat: pilih Orang Pribadi atau Badan, lalu penanda tangannya.</li></ul></li><li><p class="vlh"><b>Versi 2.4</b><span>12 Des 2026</span></p><ul><li>Pilih beberapa sanksi dalam satu STP, lalu buat suratnya sekaligus.</li><li>Panduan Cara menggunakan lebih ringkas.</li><li>Tombol Ulang mengambang di Tanya jawab.</li></ul></li><li><p class="vlh"><b>Versi 2.3</b><span>11 Des 2026</span></p><ul><li>Nomor surat permohonan pindah ke bagian 3.</li><li>Peringatan NPWP dan tanggal surat.</li></ul></li><li><p class="vlh"><b>Versi 2.2</b><span>11 Des 2026</span></p><ul><li>Buat surat: satu SKP/STP bisa berisi beberapa sanksi.</li><li>Tanggal ditulis dd/mm/yyyy.</li></ul></li><li><p class="vlh"><b>Versi 2.1</b><span>11 Des 2026</span></p><ul><li>Formulir Kirim pesan di tab Hubungi saya.</li></ul></li><li><p class="vlh"><b>Versi 2.0</b><span>9 Des 2026</span></p><ul><li>Tampilan baru bernuansa taxyapper.</li><li>Daftar surat: unduh banyak surat sekaligus.</li><li>Pratinjau 3 halaman surat.</li><li>Tab Cara menggunakan dan Hubungi saya.</li></ul></li></ol></div>
+    <h1>Pemandu Pengurangan Sanksi <button class="ver" data-vlog="1" aria-expanded="false" aria-controls="vlog" title="Lihat catatan versi">Versi 2.10 <span aria-hidden="true">ⓘ</span></button></h1>
+    <div class="vlog" id="vlog" role="dialog" aria-label="Catatan versi" hidden><div class="vlhead"><p>Catatan versi</p><button class="vlx" data-vlogx="1" aria-label="Tutup">&times;</button></div><ol class="vll"><li><p class="vlh"><b>Versi 2.10</b><span>31 Des 2026</span></p><ul><li>Batas bayar dan lapor serta batas permohonan langsung terlihat di kotak tarif, jadi cukup satu tangkapan layar.</li><li>Di HP, tombol melayang tidak lagi menutupi kotak tarif.</li></ul></li><li><p class="vlh"><b>Versi 2.9</b><span>30 Des 2026</span></p><ul><li>Denda telat lapor SPT Kurang Bayar: ditanyakan juga kapan kurang bayarnya dilunasi, termasuk dengan deposit.</li><li>Keterangan untuk UMKM dengan PPh Final 0,5%.</li><li>Petunjuk tanggal pelunasan jika dibayar beberapa kali atau memakai deposit.</li></ul></li><li><p class="vlh"><b>Versi 2.8</b><span>29 Des 2026</span></p><ul><li>Penjelasan asal tanggal batas, lengkap dengan kutipan KEP-239. Ketuk "Kenapa ...?" di kotak tarif.</li><li>Bunyi diktum dan tarif lainnya bisa dibaca di bagian Dasar aturan.</li></ul></li><li><p class="vlh"><b>Versi 2.7</b><span>29 Des 2026</span></p><ul><li>Tanggal bayar boleh dikosongkan. Cukup isi tanggal terbit, batas bayar setiap tarif langsung muncul.</li></ul></li><li><p class="vlh"><b>Versi 2.6</b><span>22 Des 2026</span></p><ul><li>Bunga pembetulan SPT: ditanyakan juga kapan kurang bayarnya dilunasi.</li><li>Bunga telat bayar: istilah "dibayar" menjadi "dilunasi".</li></ul></li><li><p class="vlh"><b>Versi 2.5</b><span>22 Des 2026</span></p><ul><li>Pilihan tanggal lapor dan status SPT untuk denda telat lapor lebih jelas.</li><li>Buat surat: pilih Orang Pribadi atau Badan, lalu penanda tangannya.</li></ul></li><li><p class="vlh"><b>Versi 2.4</b><span>12 Des 2026</span></p><ul><li>Pilih beberapa sanksi dalam satu STP, lalu buat suratnya sekaligus.</li><li>Panduan Cara menggunakan lebih ringkas.</li><li>Tombol Ulang mengambang di Tanya jawab.</li></ul></li><li><p class="vlh"><b>Versi 2.3</b><span>11 Des 2026</span></p><ul><li>Nomor surat permohonan pindah ke bagian 3.</li><li>Peringatan NPWP dan tanggal surat.</li></ul></li><li><p class="vlh"><b>Versi 2.2</b><span>11 Des 2026</span></p><ul><li>Buat surat: satu SKP/STP bisa berisi beberapa sanksi.</li><li>Tanggal ditulis dd/mm/yyyy.</li></ul></li><li><p class="vlh"><b>Versi 2.1</b><span>11 Des 2026</span></p><ul><li>Formulir Kirim pesan di tab Hubungi saya.</li></ul></li><li><p class="vlh"><b>Versi 2.0</b><span>9 Des 2026</span></p><ul><li>Tampilan baru bernuansa taxyapper.</li><li>Daftar surat: unduh banyak surat sekaligus.</li><li>Pratinjau 3 halaman surat.</li><li>Tab Cara menggunakan dan Hubungi saya.</li></ul></li></ol></div>
     <p class="byline">by <a href="https://taxyapper.my.id" target="_blank" rel="noopener">taxyapper</a></p>
     <p class="lede">Jawab beberapa pertanyaan singkat: kapan surat terbit, suratnya apa, sanksinya apa, lalu kapan pajak atau sanksinya dibayar. Hasilnya tarif pengurangan menurut lampiran KEP-239/PJ/2026, langkah yang perlu dilakukan, dan batas waktunya.</p>
     </div>
@@ -2250,23 +2263,28 @@ const IMG = {
     return s;
   }
 
-  /* Satu kalimat batas waktu di kotak tarif. Ketentuan lengkap ada di bagian Persyaratan menurut lampiran. */
-  function pickDue(o,r){
-    const t = o.tiers[r.tier];
-    if(o.mode==='rel' && r.ev && r.ev.range){
-      const lo = r.ev.range[0], hi = r.ev.range[1];
-      const what = o.verb==='pokok pajak dilunasi' ? 'pelunasan pokok pajak' : 'pembayaran '+(t.pct===90?'10%':'25%')+' sanksi';
-      const left = TODAY<=hi ? (r.tier===0 ? dueText(hi) : 'berakhir '+dueText(hi)) : 'sudah lewat';
-      return r.tier===0
-        ? '<p class="dl">Batas '+what+' untuk tarif ini: <b>'+fdS(hi)+'</b> ('+left+').</p>'
-        : '<p class="dl">Rentang '+what+' untuk tarif ini: <b>'+fdS(lo)+' s.d. '+fdS(hi)+'</b> ('+left+').</p>';
-    }
-    if(o.mode==='win' && t.until){
-      const from = D(t.from), until = D(t.until);
-      if(TODAY<from) return '<p class="dl">Periode ini dimulai '+dueText(from)+'.</p>';
-      return '<p class="dl">'+(TODAY<=until ? 'Periode ini berakhir <b>'+fdS(until)+'</b> ('+dueText(until)+').' : 'Periode ini sudah berakhir pada '+fdS(until)+'.')+'</p>';
-    }
-    return '';
+  /* Tanggal penting di kotak tarif: batas langkah yang menentukan tarif dan batas permohonan
+     (Diktum KETIGA), supaya satu tangkapan layar sudah memuat keduanya. */
+  function tanggalPenting(o,r){
+    const t = o.tiers[r.tier], k = fn(o.kind, st.a);
+    let lo, hi;
+    if(o.mode==='rel'){ if(!r.ev || !r.ev.range) return ''; lo = r.ev.range[0]; hi = r.ev.range[1]; }
+    else { if(!t.until) return ''; lo = D(t.from); hi = D(t.until); }
+    const act = {
+      lapor:'Lunasi kurang bayar dan lapor SPT',
+      betul:'Lunasi kurang bayar dan lapor pembetulan SPT',
+      setor:'Bayar pajak terutang dan lapor SPT',
+      daftar:'Daftar NPWP atau PKP, bayar pajaknya, dan lapor SPT lama',
+      pokok:'Lunasi pokok pajak',
+      utang:'Lunasi utang pajak',
+      sebagian:'Bayar '+(t.pct===90?'10%':'25%')+' dari sanksi'
+    }[k];
+    const sisa = TODAY<lo && r.tier>0 ? 'dimulai '+dueText(lo) : dueText(hi);
+    const dekat = TODAY<=hi && daysTo(hi)<=7;
+    const tgl = r.tier>0 ? '<b>'+fdS(lo)+' s.d. '+fdS(hi)+'</b>' : 'paling lambat <b>'+fdS(hi)+'</b>';
+    const n = nanti(o);
+    return '<dl class="tglp" aria-label="Tanggal penting"><div><dt>'+act+'</dt><dd>'+tgl+' <span class="sisa'+(dekat?' dekat':'')+'">'+sisa+'</span></dd></div>'+
+      '<div><dt>Ajukan permohonan pengurangan sanksi</dt><dd>paling lambat <b>'+fdS(D(PERMOHONAN))+'</b><small>'+(n ? 'Setelah '+n+' terbit dan langkah di atas dilakukan.' : 'Setelah langkah di atas dilakukan.')+'</small></dd></div></dl>';
   }
 
   /* Tanggal bayar dikosongkan: batas akhir setiap tarif, dihitung dari tanggal terbit. */
@@ -2275,12 +2293,13 @@ const IMG = {
     let first = true;
     const li = o.tiers.map((t,i)=>{
       const e = r.ev.eff[i]; if(!e.r) return '';
+      if(i===r.tier){ first = false; return ''; }   // sudah ada di kotak tanggal penting
       const lewat = e.r[1]<TODAY;
       const w = first ? 'paling lambat <b>'+fdS(e.r[1])+'</b>' : '<b>'+fdS(e.r[0])+'</b> s.d. <b>'+fdS(e.r[1])+'</b>';
       first = false;
-      return '<li class="'+(i===r.tier?'on':lewat?'off':'')+'"><span class="bp">'+t.pct+'%</span><span>'+act(t)+' '+w+(lewat?' (sudah lewat)':i===r.tier?' ('+dueText(e.r[1])+')':'')+'</span></li>';
+      return '<li class="'+(lewat?'off':'')+'"><span class="bp">'+t.pct+'%</span><span>'+act(t)+' '+w+(lewat?' (sudah lewat)':'')+'</span></li>';
     }).join('');
-    return '<ul class="batas" aria-label="Batas bayar setiap tarif">'+li+'</ul><button class="link" data-edit="tglB">Cek tarif untuk tanggal bayar tertentu</button>';
+    return (li ? '<p class="batlab">Tarif lainnya:</p><ul class="batas" aria-label="Batas bayar tarif lainnya">'+li+'</ul>' : '')+'<button class="link" data-edit="tglB">Cek tarif untuk tanggal bayar tertentu</button>';
   }
 
   /* Draf surat pernyataan, mengikuti contoh format lampiran F dan G KEP-239/PJ/2026. */
@@ -2332,8 +2351,8 @@ const IMG = {
     if(r.tier>=0){
       const t = o.tiers[r.tier];
       pick = '<div class="pick"><div class="tile t'+t.pct+'">'+t.pct+'%<small>pengurangan</small></div><div>'+
-        '<p class="pk1">Sanksi '+(rel&&belumB()?'dapat ':'')+'dikurangi '+t.pct+'%</p><p class="pk2">'+ans+'</p>'+
-        (rel&&belumB() ? batasHTML(o,r) : pickDue(o,r))+kenapaBtn+kbWarn(r.out)+'</div></div>';
+        '<p class="pk1">Sanksi '+(rel&&belumB()?'dapat ':'')+'dikurangi '+t.pct+'%</p>'+(rel ? '<p class="pk2">'+ans+'</p>' : '')+
+        tanggalPenting(o,r)+(rel&&belumB() ? batasHTML(o,r) : '')+kenapaBtn+kbWarn(r.out)+'</div></div>';
     } else {
       pick = '<div class="pick"><div class="tile t0">0%<small>pengurangan</small></div><div>'+
         '<p class="pk1">Tidak ada pengurangan</p><p class="pk2">'+ans+'</p>'+
@@ -3174,9 +3193,16 @@ const IMG = {
   }
 
   /* Tombol melayang disembunyikan saat kotak "Punya sanksi lain?" sudah terlihat. */
-  let fabObs = null;
+  let fabObs = null, fotoObs = null;
   function watchFab(){
     if(fabObs){ fabObs.disconnect(); fabObs = null; }
+    if(fotoObs){ fotoObs.disconnect(); fotoObs = null; }
+    /* Di HP, kedua tombol juga disembunyikan selama kotak tanggal penting terlihat, supaya tidak menutupi tangkapan layar. */
+    const tp = view.querySelector('.tglp');
+    if(tp && 'IntersectionObserver' in window){
+      fotoObs = new IntersectionObserver(es=>{ es.forEach(e=>view.querySelectorAll('.fab,.fabr').forEach(b=>b.classList.toggle('foto', e.isIntersecting))); });
+      fotoObs.observe(tp);
+    }
     const fab = view.querySelector('.fab'), box = document.getElementById('lain');
     if(!fab || !box || !('IntersectionObserver' in window)) return;
     fabObs = new IntersectionObserver(es=>{ es.forEach(e=>fab.classList.toggle('off', e.isIntersecting)); });
